@@ -1,11 +1,37 @@
 {% extends "global/Page.html" %}
 
 {% block title %}
-Total payoffs and exchange rate
+Study summary and total payoffs
 {% endblock %}
 
 {% block content %}
 <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in summary_rows %}
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong>{{ row.part }}</strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">{{ row.heading }}</span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                {% for line in row.lines %}
+                    <div style="margin-bottom: 4px;">{{ line|safe }}</div>
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 
 <p>The table below summarises your payoff in each part of the study.</p>
 

@@ -7,6 +7,10 @@
 {% block content %}
 <div class="content-card">
 
+{% if match_summary %}
+<p style="font-size: 1.05rem;">{{ match_summary|safe }}</p>
+{% endif %}
+
 <p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
 
 <p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>

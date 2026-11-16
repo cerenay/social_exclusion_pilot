@@ -1,0 +1,46 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Painting Preferences
+{% endblock %}
+
+{% block content %}
+<div class="content-card">
+
+<p>For each pair below, please indicate which painting you prefer by selecting either <strong>A</strong> or <strong>B</strong>. Once all participants have submitted their responses, you will be privately informed of your group assignment.</p>
+
+<p>There are no right or wrong answers. Please base your choices solely on your own preferences.</p>
+
+<form method="post">
+
+    {% for i, klee_letter in pairs %}
+        <div style="margin-bottom: 30px;">
+            <p><strong>Pair {{ i }}</strong></p>
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <label>
+                    {# The image shown on the A side depends on which letter is
+                       mapped to the Klee painting for this pair. #}
+                    {% if klee_letter == 'A' %}
+                        <img src="/static/painting_choice/pair{{ i }}_A.jpg" width="250"><br>
+                    {% else %}
+                        <img src="/static/painting_choice/pair{{ i }}_B.jpg" width="250"><br>
+                    {% endif %}
+                    <input type="radio" name="painting_choice_{{ i }}" value="A" required> A
+                </label>
+                <label>
+                    {% if klee_letter == 'A' %}
+                        <img src="/static/painting_choice/pair{{ i }}_B.jpg" width="250"><br>
+                    {% else %}
+                        <img src="/static/painting_choice/pair{{ i }}_A.jpg" width="250"><br>
+                    {% endif %}
+                    <input type="radio" name="painting_choice_{{ i }}" value="B" required> B
+                </label>
+            </div>
+        </div>
+    {% endfor %}
+
+    <button class="btn btn-primary">Next</button>
+</form>
+
+</div>
+{% endblock %}

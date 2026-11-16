@@ -1,17 +1,147 @@
 from os import environ
 
 
-SESSION_CONFIGS = [
-    dict(
-        name='survey', app_sequence=['survey', 'payment_info'], num_demo_participants=1
-    ),
-dict(
-        name='painting_choice', app_sequence=['painting_choice', 'counting_matrix', 'dictator', 'postExp_survey'], num_demo_participants=4
-    ),
-    dict(
-    name = 'postExp_survey', app_sequence = ['postExp_survey'], num_demo_participants = 1
-),
+_MAIN_APP_SEQUENCE = ['painting_choice', 'counting_matrix', 'dictator', 'postExp_survey']
 
+# Per-treatment pair-type targets used by counting_matrix.PairingWaitPage.
+# Pairs form only when at least one target is still unfilled for their
+# treatment. Raise these for the real launch (e.g. 5/5/5), lower them for
+# quick tests (1/1/1 is enough to walk two people through end-to-end).
+_DEFAULT_PAIR_TARGETS = {'KK': 5, 'KD': 5, 'DD': 5}
+_DEBUG_PAIR_TARGETS   = {'KK': 1, 'KD': 1, 'DD': 1}
+
+SESSION_CONFIGS = [
+    # ---- Main stakeholder study ----
+    # One session config; every stakeholder participant is randomised to
+    # one of the five treatments (T1-T5) at the end of Part 1. The
+    # randomisation happens in painting_choice.PaintingChoice.before_next_page
+    # and the chosen treatment is stored on participant.vars['treatment']
+    # for the rest of the apps to read.
+    dict(
+        name='social_exclusion_main',
+        display_name='Social Exclusion — main stakeholder study (mixed treatments)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=10,
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        # Each spectator decision is re-used across up to this many
+        # stakeholder pairs (1 decision drives 10 pairs).
+        spectator_decisions_per_pairs=10,
+    ),
+
+    # ---- Per-treatment production configs ----
+    # One config per treatment, to be launched sequentially on Prolific
+    # with previous-wave exclusion so each participant appears in exactly
+    # one treatment. Set `num_demo_participants` to your intended per-
+    # treatment N (default here: 30 participants = 15 pairs with the
+    # 5/5/5 pair-type target).
+    dict(
+        name='t1_main',
+        display_name='T1 production — no identity, random exclusion',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=30,
+        force_treatment='t1',
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        spectator_decisions_per_pairs=10,
+    ),
+    dict(
+        name='t2_main',
+        display_name='T2 production — no identity, spectator exclusion',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=30,
+        force_treatment='t2',
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        spectator_decisions_per_pairs=10,
+    ),
+    dict(
+        name='t3_main',
+        display_name='T3 production — identity, no exclusion',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=30,
+        force_treatment='t3',
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        spectator_decisions_per_pairs=10,
+    ),
+    dict(
+        name='t4_main',
+        display_name='T4 production — identity, random exclusion',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=30,
+        force_treatment='t4',
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        spectator_decisions_per_pairs=10,
+    ),
+    dict(
+        name='t5_main',
+        display_name='T5 production — identity, spectator exclusion',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=30,
+        force_treatment='t5',
+        pairs_per_treatment=_DEFAULT_PAIR_TARGETS,
+        spectator_decisions_per_pairs=10,
+    ),
+
+    # ---- DEBUG configs (force a specific treatment for screenshots) ----
+    # These exist only so you can walk through each treatment deterministically
+    # when taking screenshots. painting_choice reads force_treatment and uses
+    # it instead of the usual random assignment. Do NOT use these configs for
+    # real data collection.
+    dict(
+        name='t1_debug',
+        display_name='DEBUG — force T1 (no identity, random exclusion)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=2,
+        force_treatment='t1',
+        pairs_per_treatment=_DEBUG_PAIR_TARGETS,
+        spectator_decisions_per_pairs=1,
+    ),
+    dict(
+        name='t2_debug',
+        display_name='DEBUG — force T2 (no identity, spectator exclusion)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=2,
+        force_treatment='t2',
+        pairs_per_treatment=_DEBUG_PAIR_TARGETS,
+        spectator_decisions_per_pairs=1,
+    ),
+    dict(
+        name='t3_debug',
+        display_name='DEBUG — force T3 (identity, no exclusion)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=2,
+        force_treatment='t3',
+        pairs_per_treatment=_DEBUG_PAIR_TARGETS,
+        spectator_decisions_per_pairs=1,
+    ),
+    dict(
+        name='t4_debug',
+        display_name='DEBUG — force T4 (identity, random exclusion)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=2,
+        force_treatment='t4',
+        pairs_per_treatment=_DEBUG_PAIR_TARGETS,
+        spectator_decisions_per_pairs=1,
+    ),
+    dict(
+        name='t5_debug',
+        display_name='DEBUG — force T5 (identity, spectator exclusion)',
+        app_sequence=_MAIN_APP_SEQUENCE,
+        num_demo_participants=2,
+        force_treatment='t5',
+        pairs_per_treatment=_DEBUG_PAIR_TARGETS,
+        spectator_decisions_per_pairs=1,
+    ),
+
+    # ---- Legacy configs (kept for backward compatibility) ----
+    dict(
+        name='survey',
+        app_sequence=['survey', 'payment_info'],
+        num_demo_participants=1,
+    ),
+    dict(
+        name='postExp_survey',
+        app_sequence=['postExp_survey'],
+        num_demo_participants=1,
+    ),
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs

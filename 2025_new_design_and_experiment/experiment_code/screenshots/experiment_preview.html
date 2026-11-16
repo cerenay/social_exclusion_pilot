@@ -322,6 +322,16 @@ input[type="range"]::-moz-range-thumb {
 }
 ul.errorlist { color: var(--red); list-style: none; padding-left: 0; }
 
+/* ── Click-slider inline status (correct / retry) ── */
+.slider-status {
+  margin-left: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.slider-status-ok  { color: var(--green); }
+.slider-status-bad { color: var(--red);   }
+
 /* ── Persistent participant badges ──
    Injected by the script in global_scripts. Shows the participant's painting
    group (once assigned in Part 1) and slider task difficulty (once completed
@@ -475,13 +485,43 @@ body {
   padding-bottom: 40px;
 }
 
+/* ── Treatment separator banners ── */
+.treatment-banner {
+  max-width: 760px;
+  margin: 90px auto 24px;
+  padding: 24px 32px;
+  background: #4F46E5;
+  color: #fff;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(79,70,229,0.25);
+}
+.treatment-banner:first-of-type { margin-top: 0; }
+.treatment-banner-code {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.treatment-banner-desc {
+  font-size: 0.9rem;
+  margin-top: 4px;
+  opacity: 0.92;
+  font-weight: 500;
+}
+
 </style>
 </head>
 <body>
 
 
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT T1</div>
+  <div class="treatment-banner-desc">no identity, random exclusion</div>
+</div>
+
+
 <div class="app-divider">
-  <hr><span>painting_choice</span><hr>
+  <hr><span>painting_choice  (treatment T1)</span><hr>
 </div>
 
 
@@ -638,7 +678,7 @@ On the basis of your choices, you prefer the paintings of
 
 
 <div class="app-divider">
-  <hr><span>counting_matrix</span><hr>
+  <hr><span>counting_matrix  (treatment T1)</span><hr>
 </div>
 
 
@@ -648,82 +688,19 @@ On the basis of your choices, you prefer the paintings of
   <div class="page-body">
     <div class="content-card">
 
-<p><strong>T1 — no identity, random exclusion</strong></p>
 <p>Part 2 of the study now begins.</p>
 
 <p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
 
 <p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
 
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+    {# T1 — no identity, random exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
 
-<p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
+    <p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
 
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T2 — no identity, spectator exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
-
-<p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who has no information about either of the two participants completing the task.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T3 — identity, no exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T4 — identity, random exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
-
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T5 — identity, spectator exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
-
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group. The only information available to this independent participant is the painting-group affiliation of each of the two participants.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-    <p class="preview-placeholder"><em>[oTree renders form fields here]</em></p>
     <button class="btn-primary" disabled>Next →</button>
 
 </div>
@@ -738,7 +715,7 @@ On the basis of your choices, you prefer the paintings of
     <div class="content-card">
 
 <p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
-<p>Click once on the track to place the marker at that point. In this practice round you may click as many times as you wish; in the actual task, however, each slider locks after the first click.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
 
 <p>Please position the marker within the range <strong>40&ndash;60</strong>.</p>
 
@@ -780,7 +757,9 @@ On the basis of your choices, you prefer the paintings of
 
 <p>You have been assigned the <strong><span class="preview-var">[difficulty]</span></strong> version of the slider task.</p>
 
-<p>For each slider below, position the marker within the indicated valid range by <strong>clicking once</strong> at the desired point on the track. Each slider locks after the first click and cannot be adjusted thereafter.</p>
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least <span class="preview-var">[pass_threshold]</span> of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All <span class="preview-var">[pass_threshold]</span> sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
 
 <form method="post" id="sliderForm">
 
@@ -794,19 +773,23 @@ On the basis of your choices, you prefer the paintings of
                  data-target="slider<span class="preview-var">[s.num]</span>"
                  data-min="0"
                  data-max="100"
-                 data-locking="true">
+                 data-valid-min="<span class="preview-var">[s.min_val]</span>"
+                 data-valid-max="<span class="preview-var">[s.max_val]</span>">
                 <div class="click-slider-track"></div>
             </div>
             <span class="click-slider-readout" id="readout_slider<span class="preview-var">[s.num]</span>">—</span>
+            <span class="slider-status" id="status_slider<span class="preview-var">[s.num]</span>"></span>
         </div>
 
         <input type="hidden" name="slider<span class="preview-var">[s.num]</span>" id="hidden_slider<span class="preview-var">[s.num]</span>">
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>_attempts"
+               id="attempts_slider<span class="preview-var">[s.num]</span>" value="0">
     </div>
 <span class="preview-loop">⋯ repeats for each item ⋯</span>
 
     <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
     <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
-        Please place all five sliders before continuing.
+        Please click each slider at least once to begin.
     </span>
 </form>
 
@@ -821,15 +804,16 @@ On the basis of your choices, you prefer the paintings of
   <div class="page-body">
     <div class="content-card">
 
-<p>The slider task is now complete. Your responses are summarised below.</p>
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
 
 <table class="likert-table" style="margin-bottom: 20px;">
     <thead>
         <tr>
             <th style="text-align:left; min-width:80px;">Slider</th>
-            <th>Your answer</th>
+            <th>Final placement</th>
             <th>Valid range</th>
             <th>Correct?</th>
+            <th>Attempts</th>
         </tr>
     </thead>
     <tbody>
@@ -841,13 +825,15 @@ On the basis of your choices, you prefer the paintings of
             <td>
                 <span style="color:var(--green); font-weight:600;">✓</span><span style="color:var(--red); font-weight:600;">✗</span>
             </td>
+            <td><span class="preview-var">[s.attempts]</span></td>
         </tr>
 <span class="preview-loop">⋯ repeats for each item ⋯</span>
 
     </tbody>
 </table>
 
-<p><strong>Number of correct answers: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Sliders positioned correctly: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: <span class="preview-var">[total_attempts]</span>.</strong></p>
 
 <p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
 <p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
@@ -860,7 +846,7 @@ On the basis of your choices, you prefer the paintings of
 
 
 <div class="app-divider">
-  <hr><span>dictator</span><hr>
+  <hr><span>dictator  (treatment T1)</span><hr>
 </div>
 
 
@@ -1036,6 +1022,8 @@ On the basis of your choices, you prefer the paintings of
   <div class="page-body">
     <div class="content-card">
 
+<p style="font-size: 1.05rem;"><span class="preview-var">[expr]</span></p>
+
 <p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
 
 <p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>
@@ -1090,9 +1078,37 @@ On the basis of your choices, you prefer the paintings of
 
 <div class="screen-label">Screen 15 · Total Payoffs & Exchange Rate</div>
 <div class="page-shell">
-  <h2 class="page-title">Total payoffs and exchange rate</h2>
+  <h2 class="page-title">Study summary and total payoffs</h2>
   <div class="page-body">
     <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong><span class="preview-var">[row.part]</span></strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;"><span class="preview-var">[row.heading]</span></span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                
+                    <div style="margin-bottom: 4px;"><span class="preview-var">[expr]</span></div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+            </td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
 
 <p>The table below summarises your payoff in each part of the study.</p>
 
@@ -1132,7 +1148,3689 @@ On the basis of your choices, you prefer the paintings of
 
 
 <div class="app-divider">
-  <hr><span>postExp_survey</span><hr>
+  <hr><span>postExp_survey  (treatment T1)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 16 · Survey – Familiarity with Artists</div>
+<div class="page-shell">
+  <h2 class="page-title">Final survey</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please respond to the following questions. Your responses will be used for the purposes of this study only and will not be reported in any individually identifiable form.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[question_1 label]</em></label><br>
+    <span class="preview-var">[question_1 field]</span>
+</div>
+
+<div style="margin-top: 40px;"></div>
+
+<p>Prior to this study, how familiar were you with the paintings of the following artists?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Artist</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 17 · Survey – Group & Task Feelings</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please indicate the extent to which you agree with each of the following statements regarding your group and the task assignment you have just received.</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Statement</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 18 · Survey – Emotions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>At this moment, to what extent do you feel each of the following emotions?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Emotion</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 19 · Survey – Allocation Task Questions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Allocation Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>The following questions concern the allocation task completed in Part 3 of this study. Please respond to each question.</p>
+
+<!-- Question 12 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_12 label]</em></label><br>
+    <span class="preview-var">[question_12 field]</span>
+    <div id="q12_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_12_other" id="question_12_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 13 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_13 label]</em></label><br>
+    <span class="preview-var">[question_13 field]</span>
+</div>
+
+<!-- Question 14a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14a label]</em></label><br>
+    <span class="preview-var">[question_14a field]</span>
+    <div id="q14a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14a_other" id="question_14a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 14b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14b label]</em></label><br>
+    <span class="preview-var">[question_14b field]</span>
+    <div id="q14b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14b_other" id="question_14b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 15 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_15 label]</em></label><br>
+    <span class="preview-var">[question_15 field]</span>
+</div>
+
+<!-- Question 16a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16a label]</em></label><br>
+    <span class="preview-var">[question_16a field]</span>
+    <div id="q16a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16a_other" id="question_16a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 16b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16b label]</em></label><br>
+    <span class="preview-var">[question_16b field]</span>
+    <div id="q16b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16b_other" id="question_16b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 20 · Demographics</div>
+<div class="page-shell">
+  <h2 class="page-title">Some Questions About You</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<div style="margin-bottom: 20px;">
+    <label><em>[age label]</em></label><br>
+    <span class="preview-var">[age field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[gender label]</em></label><br>
+    <span class="preview-var">[gender field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[education label]</em></label><br>
+    <span class="preview-var">[education field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[sibling label]</em></label><br>
+    <span class="preview-var">[sibling field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[economics_count label]</em></label><br>
+    <span class="preview-var">[economics_count field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[background label]</em></label><br>
+    <span class="preview-var">[background field]</span>
+    <div id="background_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="background_specify" id="background_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[donation label]</em></label><br>
+    <span class="preview-var">[donation field]</span>
+    <div id="donation_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="donation_specify" id="donation_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 21 · Thank You</div>
+<div class="page-shell">
+  <h2 class="page-title">Thank you!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study. Please click the blue arrow button below to continue. You will be redirected to the completion page.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT T2</div>
+  <div class="treatment-banner-desc">no identity, spectator exclusion</div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>painting_choice  (treatment T2)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 1 · Welcome & Consent</div>
+<div class="page-shell">
+  <h2 class="page-title">Welcome!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study on decision-making.</p>
+
+<p>Over the course of this study you will earn money. The amount you earn depends on your own decisions, the decisions of other participants, and an element of chance.</p>
+
+<p>Earnings throughout the study are denominated in Experimental Monetary Units (EMU). Your final payoff will be calculated in EMU and converted to pounds at the end of the study, at a rate of 100 EMU = £X.</p>
+
+<p>The study is divided into three parts. Your total earnings will be the sum of your payoffs across the three parts. Instructions for each part will be displayed when you reach it. At the end of the study you will be asked to complete a short survey.</p>
+
+<div style="margin-top: 40px;"></div>
+
+<p>We appreciate the time you are taking to participate. If you have any questions or comments, please contact: XXX.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[consent label]</em></label><br>
+    <span class="preview-var">[consent field]</span>
+</div>
+
+<div id="not-proceed-message" style="display:none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #6c757d;">
+    <p>You have indicated that you do not wish to proceed. Thank you for your consideration.</p>
+</div>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 2 · Part 1 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>In Part 1 you will be shown five pairs of paintings by two different artists. For each pair, you will be asked to indicate which painting you prefer. On the basis of your responses, you will be assigned to one of two groups corresponding to the artist you prefer overall.</p>
+
+<p>Once Part 1 is complete, instructions for the subsequent parts of the study will be provided.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 3 · Painting Preferences</div>
+<div class="page-shell">
+  <h2 class="page-title">Painting Preferences</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>For each pair below, please indicate which painting you prefer by selecting either <strong>A</strong> or <strong>B</strong>. Once all participants have submitted their responses, you will be privately informed of your group assignment.</p>
+
+<p>There are no right or wrong answers. Please base your choices solely on your own preferences.</p>
+
+<form method="post">
+
+    
+        <div style="margin-bottom: 30px;">
+            <p><strong>Pair <span class="preview-var">[i]</span></strong></p>
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <label>
+                    {# The image shown on the A side depends on which letter is
+                       mapped to the Klee painting for this pair. #}
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="A" required> A
+                </label>
+                <label>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="B" required> B
+                </label>
+            </div>
+        </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 4 · Group Assignment</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Painting Group</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>
+On the basis of your choices, you prefer the paintings of
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span>.
+</p>
+
+<p>You have been assigned to the
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span> group for the remainder of the study.
+</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 5 · Reasons for Choice</div>
+<div class="page-shell">
+  <h2 class="page-title">Reasons for choice</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p><em>[explanation label]</em></p>
+<p><em>More than one option may be selected.</em></p>
+
+<!-- Hidden inputs that oTree reads on form submit -->
+<input type="hidden" name="explanation" id="explanation_hidden">
+<input type="hidden" name="explanation_other_text" id="explanation_other_hidden">
+
+<div id="explanation-options" style="margin-bottom: 20px;">
+    
+    <div style="margin-bottom: 10px;">
+        <input type="checkbox" id="exp_option_<span class="preview-var">1</span>" value="<span class="preview-var">[option]</span>" onchange="updateExplanation()">
+        <label for="exp_option_<span class="preview-var">1</span>"><span class="preview-var">[option]</span></label>
+        
+        <br>
+        <input type="text" id="other_text_input" placeholder="Please specify..."
+               style="display:none; margin-top: 5px; width: 300px; padding: 4px 8px;">
+        
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>counting_matrix  (treatment T2)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 6 · Part 2 Instructions (all treatments)</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 2 of the study now begins.</p>
+
+<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+
+<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+
+    {# T2 — no identity, spectator exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+
+    <p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who has no information about either of the two participants completing the task.</p>
+
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+
+    <button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 7 · Slider Practice Round</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task Practice Round</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
+
+<p>Please position the marker within the range <strong>40&ndash;60</strong>.</p>
+
+<form method="post" id="sliderForm">
+
+    <div style="margin-bottom: 25px;">
+        <label><strong>Practice slider</strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: 40&ndash;60</small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider_exp1"
+                 data-min="0"
+                 data-max="100"
+                 data-locking="false">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider_exp1">—</span>
+        </div>
+
+        <input type="hidden" name="slider_exp1" id="hidden_slider_exp1">
+    </div>
+
+  <p>Recall that the two versions of the task (easy and hard) differ only in the size of the numerical range within which the marker must be positioned.</p>
+
+<button class="btn btn-primary" type="submit">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 8 · Slider Task</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>You have been assigned the <strong><span class="preview-var">[difficulty]</span></strong> version of the slider task.</p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least <span class="preview-var">[pass_threshold]</span> of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All <span class="preview-var">[pass_threshold]</span> sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<form method="post" id="sliderForm">
+
+    
+    <div style="margin-bottom: 28px;">
+        <label><strong>Slider <span class="preview-var">[s.num]</span></strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: <span class="preview-var">[s.min_val]</span>&ndash;<span class="preview-var">[s.max_val]</span></small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider<span class="preview-var">[s.num]</span>"
+                 data-min="0"
+                 data-max="100"
+                 data-valid-min="<span class="preview-var">[s.min_val]</span>"
+                 data-valid-max="<span class="preview-var">[s.max_val]</span>">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider<span class="preview-var">[s.num]</span>">—</span>
+            <span class="slider-status" id="status_slider<span class="preview-var">[s.num]</span>"></span>
+        </div>
+
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>" id="hidden_slider<span class="preview-var">[s.num]</span>">
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>_attempts"
+               id="attempts_slider<span class="preview-var">[s.num]</span>" value="0">
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
+    <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
+        Please click each slider at least once to begin.
+    </span>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 9 · Slider Task Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
+
+<table class="likert-table" style="margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; min-width:80px;">Slider</th>
+            <th>Final placement</th>
+            <th>Valid range</th>
+            <th>Correct?</th>
+            <th>Attempts</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[s.num]</span></td>
+            <td><span class="preview-var">[s.value]</span></td>
+            <td><span class="preview-var">[s.min_val]</span>–<span class="preview-var">[s.max_val]</span></td>
+            <td>
+                <span style="color:var(--green); font-weight:600;">✓</span><span style="color:var(--red); font-weight:600;">✗</span>
+            </td>
+            <td><span class="preview-var">[s.attempts]</span></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p><strong>Sliders positioned correctly: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: <span class="preview-var">[total_attempts]</span>.</strong></p>
+
+<p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
+<p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>dictator  (treatment T2)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 10 · Part 3 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 3 of the study now begins. You will be randomly and anonymously paired with <strong>another participant</strong>.</p>
+<p>The independent participant who assigned the tasks in Part 2 does not take part in this part of the study.</p>
+
+<p>You will be asked to make decisions across three rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
+
+<p>Each round presents a different decision situation, referred to throughout as a <em>scenario</em>. Both participants will record their decisions for every scenario; one participant will be randomly designated as the <em>allocator</em> at the end of Part 3, and that participant's decision in one randomly selected round (and, where applicable, scenario) will determine the payoffs for both.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 11 · Round 1 – Baseline Allocation</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under the scenario below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> to allocate. The two amounts must together equal the endowment.</p>
+
+<div style="margin-bottom: 15px;">
+    <label><strong>You</strong></label><br>
+    <input type="number" name="choice_round_1a" id="r1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+<div style="margin-bottom: 15px;">
+    <label><strong>Other participant</strong></label><br>
+    <input type="number" name="choice_round_1b" id="r1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+
+<div class="sum-box">
+    Total: <strong><span id="totalSum">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+    <span id="allocWarning" style="color:var(--red); display:none;"></span>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 12 · Round 2 – Group-Identity Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant is from your own painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[own_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant is from the other painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[other_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 13 · Round 3 – Task-Difficulty Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant previously completed the <em>easy</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant previously completed the <em>hard</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 14 · Part 3 Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3 Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p style="font-size: 1.05rem;"><span class="preview-var">[expr]</span></p>
+
+<p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
+
+<p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Round</th>
+            <th>Scenario</th>
+            <th style="text-align:left;">The other participant…</th>
+            <th>You kept</th>
+            <th>You allocated</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr style="background-color: rgba(99,102,241,0.12); font-weight: 600;">
+            <td style="text-align:left;"><span class="preview-var">[row.round_num]</span></td>
+            <td><span class="preview-var">[row.scenario_label]</span></td>
+            <td style="text-align:left;"><span class="preview-var">[row.context]</span></td>
+            <td><span class="preview-var">[row.kept]</span> EMU</td>
+            <td><span class="preview-var">[row.sent]</span> EMU</td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+    The selected row was: <strong>Round <span class="preview-var">[selected_round]</span>, Scenario <span class="preview-var">[selected_scenario]</span> (<span class="preview-var">[scenario_desc]</span>)</strong>.
+</p>
+
+<div class="section-block">
+    <div class="section-title">Your role in this pair</div>
+    
+        <p>You were randomly assigned the role of <strong>allocator</strong>. Your decision in the selected row determined the payoffs for both participants.</p>
+        <p>You kept <strong><span class="preview-var">[kept]</span> EMU</strong> for yourself and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to the other participant.</p>
+    
+        <p>You were randomly assigned the role of <strong>recipient</strong>. The other participant's decision in the selected row determined the payoffs.</p>
+        <p>The other participant kept <strong><span class="preview-var">[kept]</span> EMU</strong> for themselves and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to you.</p>
+    
+</div>
+
+<p>Your payoff from Part 3 is <strong><span class="preview-var">[my_payoff]</span> EMU</strong>.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 15 · Total Payoffs & Exchange Rate</div>
+<div class="page-shell">
+  <h2 class="page-title">Study summary and total payoffs</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong><span class="preview-var">[row.part]</span></strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;"><span class="preview-var">[row.heading]</span></span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                
+                    <div style="margin-bottom: 4px;"><span class="preview-var">[expr]</span></div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+            </td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p>The table below summarises your payoff in each part of the study.</p>
+
+<table class="likert-table" style="width: auto; margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Part</th>
+            <th>Payoff (EMU)</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            <td><strong><span class="preview-var">[amount]</span></strong></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        <tr>
+            <td style="text-align:left;"><strong>Total</strong></td>
+            <td><strong><span class="preview-var">[total_payoff]</span></strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The exchange rate is <strong>£1 = <span class="preview-var">[exchange_rate]</span> EMU</strong>.</p>
+<p>Your total earnings from this study are <strong>£<span class="preview-var">[earnings_gbp]</span></strong>.</p>
+<p>Your payment will be transferred via Prolific.</p>
+
+<p>You will now be asked to complete a short survey.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>postExp_survey  (treatment T2)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 16 · Survey – Familiarity with Artists</div>
+<div class="page-shell">
+  <h2 class="page-title">Final survey</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please respond to the following questions. Your responses will be used for the purposes of this study only and will not be reported in any individually identifiable form.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[question_1 label]</em></label><br>
+    <span class="preview-var">[question_1 field]</span>
+</div>
+
+<div style="margin-top: 40px;"></div>
+
+<p>Prior to this study, how familiar were you with the paintings of the following artists?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Artist</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 17 · Survey – Group & Task Feelings</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please indicate the extent to which you agree with each of the following statements regarding your group and the task assignment you have just received.</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Statement</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 18 · Survey – Emotions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>At this moment, to what extent do you feel each of the following emotions?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Emotion</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 19 · Survey – Allocation Task Questions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Allocation Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>The following questions concern the allocation task completed in Part 3 of this study. Please respond to each question.</p>
+
+<!-- Question 12 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_12 label]</em></label><br>
+    <span class="preview-var">[question_12 field]</span>
+    <div id="q12_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_12_other" id="question_12_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 13 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_13 label]</em></label><br>
+    <span class="preview-var">[question_13 field]</span>
+</div>
+
+<!-- Question 14a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14a label]</em></label><br>
+    <span class="preview-var">[question_14a field]</span>
+    <div id="q14a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14a_other" id="question_14a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 14b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14b label]</em></label><br>
+    <span class="preview-var">[question_14b field]</span>
+    <div id="q14b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14b_other" id="question_14b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 15 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_15 label]</em></label><br>
+    <span class="preview-var">[question_15 field]</span>
+</div>
+
+<!-- Question 16a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16a label]</em></label><br>
+    <span class="preview-var">[question_16a field]</span>
+    <div id="q16a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16a_other" id="question_16a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 16b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16b label]</em></label><br>
+    <span class="preview-var">[question_16b field]</span>
+    <div id="q16b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16b_other" id="question_16b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 20 · Demographics</div>
+<div class="page-shell">
+  <h2 class="page-title">Some Questions About You</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<div style="margin-bottom: 20px;">
+    <label><em>[age label]</em></label><br>
+    <span class="preview-var">[age field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[gender label]</em></label><br>
+    <span class="preview-var">[gender field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[education label]</em></label><br>
+    <span class="preview-var">[education field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[sibling label]</em></label><br>
+    <span class="preview-var">[sibling field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[economics_count label]</em></label><br>
+    <span class="preview-var">[economics_count field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[background label]</em></label><br>
+    <span class="preview-var">[background field]</span>
+    <div id="background_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="background_specify" id="background_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[donation label]</em></label><br>
+    <span class="preview-var">[donation field]</span>
+    <div id="donation_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="donation_specify" id="donation_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 21 · Thank You</div>
+<div class="page-shell">
+  <h2 class="page-title">Thank you!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study. Please click the blue arrow button below to continue. You will be redirected to the completion page.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT T3</div>
+  <div class="treatment-banner-desc">identity, no exclusion</div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>painting_choice  (treatment T3)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 1 · Welcome & Consent</div>
+<div class="page-shell">
+  <h2 class="page-title">Welcome!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study on decision-making.</p>
+
+<p>Over the course of this study you will earn money. The amount you earn depends on your own decisions, the decisions of other participants, and an element of chance.</p>
+
+<p>Earnings throughout the study are denominated in Experimental Monetary Units (EMU). Your final payoff will be calculated in EMU and converted to pounds at the end of the study, at a rate of 100 EMU = £X.</p>
+
+<p>The study is divided into three parts. Your total earnings will be the sum of your payoffs across the three parts. Instructions for each part will be displayed when you reach it. At the end of the study you will be asked to complete a short survey.</p>
+
+<div style="margin-top: 40px;"></div>
+
+<p>We appreciate the time you are taking to participate. If you have any questions or comments, please contact: XXX.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[consent label]</em></label><br>
+    <span class="preview-var">[consent field]</span>
+</div>
+
+<div id="not-proceed-message" style="display:none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #6c757d;">
+    <p>You have indicated that you do not wish to proceed. Thank you for your consideration.</p>
+</div>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 2 · Part 1 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>In Part 1 you will be shown five pairs of paintings by two different artists. For each pair, you will be asked to indicate which painting you prefer. On the basis of your responses, you will be assigned to one of two groups corresponding to the artist you prefer overall.</p>
+
+<p>Once Part 1 is complete, instructions for the subsequent parts of the study will be provided.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 3 · Painting Preferences</div>
+<div class="page-shell">
+  <h2 class="page-title">Painting Preferences</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>For each pair below, please indicate which painting you prefer by selecting either <strong>A</strong> or <strong>B</strong>. Once all participants have submitted their responses, you will be privately informed of your group assignment.</p>
+
+<p>There are no right or wrong answers. Please base your choices solely on your own preferences.</p>
+
+<form method="post">
+
+    
+        <div style="margin-bottom: 30px;">
+            <p><strong>Pair <span class="preview-var">[i]</span></strong></p>
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <label>
+                    {# The image shown on the A side depends on which letter is
+                       mapped to the Klee painting for this pair. #}
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="A" required> A
+                </label>
+                <label>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="B" required> B
+                </label>
+            </div>
+        </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 4 · Group Assignment</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Painting Group</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>
+On the basis of your choices, you prefer the paintings of
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span>.
+</p>
+
+<p>You have been assigned to the
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span> group for the remainder of the study.
+</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 5 · Reasons for Choice</div>
+<div class="page-shell">
+  <h2 class="page-title">Reasons for choice</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p><em>[explanation label]</em></p>
+<p><em>More than one option may be selected.</em></p>
+
+<!-- Hidden inputs that oTree reads on form submit -->
+<input type="hidden" name="explanation" id="explanation_hidden">
+<input type="hidden" name="explanation_other_text" id="explanation_other_hidden">
+
+<div id="explanation-options" style="margin-bottom: 20px;">
+    
+    <div style="margin-bottom: 10px;">
+        <input type="checkbox" id="exp_option_<span class="preview-var">1</span>" value="<span class="preview-var">[option]</span>" onchange="updateExplanation()">
+        <label for="exp_option_<span class="preview-var">1</span>"><span class="preview-var">[option]</span></label>
+        
+        <br>
+        <input type="text" id="other_text_input" placeholder="Please specify..."
+               style="display:none; margin-top: 5px; width: 300px; padding: 4px 8px;">
+        
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>counting_matrix  (treatment T3)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 6 · Part 2 Instructions (all treatments)</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 2 of the study now begins.</p>
+
+<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+
+<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+
+    {# T3 — identity, no exclusion #}
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task.</p>
+
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+
+    <button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 7 · Slider Practice Round</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task Practice Round</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
+
+<p>Please position the marker within the range <strong>40&ndash;60</strong>.</p>
+
+<form method="post" id="sliderForm">
+
+    <div style="margin-bottom: 25px;">
+        <label><strong>Practice slider</strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: 40&ndash;60</small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider_exp1"
+                 data-min="0"
+                 data-max="100"
+                 data-locking="false">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider_exp1">—</span>
+        </div>
+
+        <input type="hidden" name="slider_exp1" id="hidden_slider_exp1">
+    </div>
+
+  <p>Recall that the two versions of the task (easy and hard) differ only in the size of the numerical range within which the marker must be positioned.</p>
+
+<button class="btn btn-primary" type="submit">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 8 · Slider Task</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>You will now complete the slider task.</p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least <span class="preview-var">[pass_threshold]</span> of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All <span class="preview-var">[pass_threshold]</span> sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<form method="post" id="sliderForm">
+
+    
+    <div style="margin-bottom: 28px;">
+        <label><strong>Slider <span class="preview-var">[s.num]</span></strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: <span class="preview-var">[s.min_val]</span>&ndash;<span class="preview-var">[s.max_val]</span></small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider<span class="preview-var">[s.num]</span>"
+                 data-min="0"
+                 data-max="100"
+                 data-valid-min="<span class="preview-var">[s.min_val]</span>"
+                 data-valid-max="<span class="preview-var">[s.max_val]</span>">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider<span class="preview-var">[s.num]</span>">—</span>
+            <span class="slider-status" id="status_slider<span class="preview-var">[s.num]</span>"></span>
+        </div>
+
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>" id="hidden_slider<span class="preview-var">[s.num]</span>">
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>_attempts"
+               id="attempts_slider<span class="preview-var">[s.num]</span>" value="0">
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
+    <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
+        Please click each slider at least once to begin.
+    </span>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 9 · Slider Task Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
+
+<table class="likert-table" style="margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; min-width:80px;">Slider</th>
+            <th>Final placement</th>
+            <th>Valid range</th>
+            <th>Correct?</th>
+            <th>Attempts</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[s.num]</span></td>
+            <td><span class="preview-var">[s.value]</span></td>
+            <td><span class="preview-var">[s.min_val]</span>–<span class="preview-var">[s.max_val]</span></td>
+            <td>
+                <span style="color:var(--green); font-weight:600;">✓</span><span style="color:var(--red); font-weight:600;">✗</span>
+            </td>
+            <td><span class="preview-var">[s.attempts]</span></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p><strong>Sliders positioned correctly: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: <span class="preview-var">[total_attempts]</span>.</strong></p>
+
+<p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
+<p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>dictator  (treatment T3)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 10 · Part 3 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 3 of the study now begins. You will be randomly and anonymously paired with <strong>another participant</strong>.</p>
+<p>The independent participant who assigned the tasks in Part 2 does not take part in this part of the study.</p>
+
+<p>You will be asked to make decisions across three rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
+
+<p>Each round presents a different decision situation, referred to throughout as a <em>scenario</em>. Both participants will record their decisions for every scenario; one participant will be randomly designated as the <em>allocator</em> at the end of Part 3, and that participant's decision in one randomly selected round (and, where applicable, scenario) will determine the payoffs for both.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 11 · Round 1 – Baseline Allocation</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under the scenario below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> to allocate. The two amounts must together equal the endowment.</p>
+
+<div style="margin-bottom: 15px;">
+    <label><strong>You</strong></label><br>
+    <input type="number" name="choice_round_1a" id="r1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+<div style="margin-bottom: 15px;">
+    <label><strong>Other participant</strong></label><br>
+    <input type="number" name="choice_round_1b" id="r1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+
+<div class="sum-box">
+    Total: <strong><span id="totalSum">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+    <span id="allocWarning" style="color:var(--red); display:none;"></span>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 12 · Round 2 – Group-Identity Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant is from your own painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[own_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant is from the other painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[other_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 13 · Round 3 – Task-Difficulty Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant previously completed the <em>easy</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant previously completed the <em>hard</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 14 · Part 3 Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3 Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p style="font-size: 1.05rem;"><span class="preview-var">[expr]</span></p>
+
+<p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
+
+<p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Round</th>
+            <th>Scenario</th>
+            <th style="text-align:left;">The other participant…</th>
+            <th>You kept</th>
+            <th>You allocated</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr style="background-color: rgba(99,102,241,0.12); font-weight: 600;">
+            <td style="text-align:left;"><span class="preview-var">[row.round_num]</span></td>
+            <td><span class="preview-var">[row.scenario_label]</span></td>
+            <td style="text-align:left;"><span class="preview-var">[row.context]</span></td>
+            <td><span class="preview-var">[row.kept]</span> EMU</td>
+            <td><span class="preview-var">[row.sent]</span> EMU</td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+    The selected row was: <strong>Round <span class="preview-var">[selected_round]</span>, Scenario <span class="preview-var">[selected_scenario]</span> (<span class="preview-var">[scenario_desc]</span>)</strong>.
+</p>
+
+<div class="section-block">
+    <div class="section-title">Your role in this pair</div>
+    
+        <p>You were randomly assigned the role of <strong>allocator</strong>. Your decision in the selected row determined the payoffs for both participants.</p>
+        <p>You kept <strong><span class="preview-var">[kept]</span> EMU</strong> for yourself and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to the other participant.</p>
+    
+        <p>You were randomly assigned the role of <strong>recipient</strong>. The other participant's decision in the selected row determined the payoffs.</p>
+        <p>The other participant kept <strong><span class="preview-var">[kept]</span> EMU</strong> for themselves and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to you.</p>
+    
+</div>
+
+<p>Your payoff from Part 3 is <strong><span class="preview-var">[my_payoff]</span> EMU</strong>.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 15 · Total Payoffs & Exchange Rate</div>
+<div class="page-shell">
+  <h2 class="page-title">Study summary and total payoffs</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong><span class="preview-var">[row.part]</span></strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;"><span class="preview-var">[row.heading]</span></span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                
+                    <div style="margin-bottom: 4px;"><span class="preview-var">[expr]</span></div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+            </td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p>The table below summarises your payoff in each part of the study.</p>
+
+<table class="likert-table" style="width: auto; margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Part</th>
+            <th>Payoff (EMU)</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            <td><strong><span class="preview-var">[amount]</span></strong></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        <tr>
+            <td style="text-align:left;"><strong>Total</strong></td>
+            <td><strong><span class="preview-var">[total_payoff]</span></strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The exchange rate is <strong>£1 = <span class="preview-var">[exchange_rate]</span> EMU</strong>.</p>
+<p>Your total earnings from this study are <strong>£<span class="preview-var">[earnings_gbp]</span></strong>.</p>
+<p>Your payment will be transferred via Prolific.</p>
+
+<p>You will now be asked to complete a short survey.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>postExp_survey  (treatment T3)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 16 · Survey – Familiarity with Artists</div>
+<div class="page-shell">
+  <h2 class="page-title">Final survey</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please respond to the following questions. Your responses will be used for the purposes of this study only and will not be reported in any individually identifiable form.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[question_1 label]</em></label><br>
+    <span class="preview-var">[question_1 field]</span>
+</div>
+
+<div style="margin-top: 40px;"></div>
+
+<p>Prior to this study, how familiar were you with the paintings of the following artists?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Artist</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 17 · Survey – Group & Task Feelings</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please indicate the extent to which you agree with each of the following statements regarding your group and the task assignment you have just received.</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Statement</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 18 · Survey – Emotions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>At this moment, to what extent do you feel each of the following emotions?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Emotion</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 19 · Survey – Allocation Task Questions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Allocation Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>The following questions concern the allocation task completed in Part 3 of this study. Please respond to each question.</p>
+
+<!-- Question 12 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_12 label]</em></label><br>
+    <span class="preview-var">[question_12 field]</span>
+    <div id="q12_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_12_other" id="question_12_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 13 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_13 label]</em></label><br>
+    <span class="preview-var">[question_13 field]</span>
+</div>
+
+<!-- Question 14a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14a label]</em></label><br>
+    <span class="preview-var">[question_14a field]</span>
+    <div id="q14a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14a_other" id="question_14a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 14b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14b label]</em></label><br>
+    <span class="preview-var">[question_14b field]</span>
+    <div id="q14b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14b_other" id="question_14b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 15 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_15 label]</em></label><br>
+    <span class="preview-var">[question_15 field]</span>
+</div>
+
+<!-- Question 16a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16a label]</em></label><br>
+    <span class="preview-var">[question_16a field]</span>
+    <div id="q16a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16a_other" id="question_16a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 16b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16b label]</em></label><br>
+    <span class="preview-var">[question_16b field]</span>
+    <div id="q16b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16b_other" id="question_16b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 20 · Demographics</div>
+<div class="page-shell">
+  <h2 class="page-title">Some Questions About You</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<div style="margin-bottom: 20px;">
+    <label><em>[age label]</em></label><br>
+    <span class="preview-var">[age field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[gender label]</em></label><br>
+    <span class="preview-var">[gender field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[education label]</em></label><br>
+    <span class="preview-var">[education field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[sibling label]</em></label><br>
+    <span class="preview-var">[sibling field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[economics_count label]</em></label><br>
+    <span class="preview-var">[economics_count field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[background label]</em></label><br>
+    <span class="preview-var">[background field]</span>
+    <div id="background_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="background_specify" id="background_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[donation label]</em></label><br>
+    <span class="preview-var">[donation field]</span>
+    <div id="donation_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="donation_specify" id="donation_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 21 · Thank You</div>
+<div class="page-shell">
+  <h2 class="page-title">Thank you!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study. Please click the blue arrow button below to continue. You will be redirected to the completion page.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT T4</div>
+  <div class="treatment-banner-desc">identity, random exclusion</div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>painting_choice  (treatment T4)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 1 · Welcome & Consent</div>
+<div class="page-shell">
+  <h2 class="page-title">Welcome!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study on decision-making.</p>
+
+<p>Over the course of this study you will earn money. The amount you earn depends on your own decisions, the decisions of other participants, and an element of chance.</p>
+
+<p>Earnings throughout the study are denominated in Experimental Monetary Units (EMU). Your final payoff will be calculated in EMU and converted to pounds at the end of the study, at a rate of 100 EMU = £X.</p>
+
+<p>The study is divided into three parts. Your total earnings will be the sum of your payoffs across the three parts. Instructions for each part will be displayed when you reach it. At the end of the study you will be asked to complete a short survey.</p>
+
+<div style="margin-top: 40px;"></div>
+
+<p>We appreciate the time you are taking to participate. If you have any questions or comments, please contact: XXX.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[consent label]</em></label><br>
+    <span class="preview-var">[consent field]</span>
+</div>
+
+<div id="not-proceed-message" style="display:none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #6c757d;">
+    <p>You have indicated that you do not wish to proceed. Thank you for your consideration.</p>
+</div>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 2 · Part 1 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>In Part 1 you will be shown five pairs of paintings by two different artists. For each pair, you will be asked to indicate which painting you prefer. On the basis of your responses, you will be assigned to one of two groups corresponding to the artist you prefer overall.</p>
+
+<p>Once Part 1 is complete, instructions for the subsequent parts of the study will be provided.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 3 · Painting Preferences</div>
+<div class="page-shell">
+  <h2 class="page-title">Painting Preferences</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>For each pair below, please indicate which painting you prefer by selecting either <strong>A</strong> or <strong>B</strong>. Once all participants have submitted their responses, you will be privately informed of your group assignment.</p>
+
+<p>There are no right or wrong answers. Please base your choices solely on your own preferences.</p>
+
+<form method="post">
+
+    
+        <div style="margin-bottom: 30px;">
+            <p><strong>Pair <span class="preview-var">[i]</span></strong></p>
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <label>
+                    {# The image shown on the A side depends on which letter is
+                       mapped to the Klee painting for this pair. #}
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="A" required> A
+                </label>
+                <label>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="B" required> B
+                </label>
+            </div>
+        </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 4 · Group Assignment</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Painting Group</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>
+On the basis of your choices, you prefer the paintings of
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span>.
+</p>
+
+<p>You have been assigned to the
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span> group for the remainder of the study.
+</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 5 · Reasons for Choice</div>
+<div class="page-shell">
+  <h2 class="page-title">Reasons for choice</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p><em>[explanation label]</em></p>
+<p><em>More than one option may be selected.</em></p>
+
+<!-- Hidden inputs that oTree reads on form submit -->
+<input type="hidden" name="explanation" id="explanation_hidden">
+<input type="hidden" name="explanation_other_text" id="explanation_other_hidden">
+
+<div id="explanation-options" style="margin-bottom: 20px;">
+    
+    <div style="margin-bottom: 10px;">
+        <input type="checkbox" id="exp_option_<span class="preview-var">1</span>" value="<span class="preview-var">[option]</span>" onchange="updateExplanation()">
+        <label for="exp_option_<span class="preview-var">1</span>"><span class="preview-var">[option]</span></label>
+        
+        <br>
+        <input type="text" id="other_text_input" placeholder="Please specify..."
+               style="display:none; margin-top: 5px; width: 300px; padding: 4px 8px;">
+        
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>counting_matrix  (treatment T4)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 6 · Part 2 Instructions (all treatments)</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 2 of the study now begins.</p>
+
+<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+
+<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+
+    {# T4 — identity, random exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
+
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+
+    <button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 7 · Slider Practice Round</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task Practice Round</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
+
+<p>Please position the marker within the range <strong>40&ndash;60</strong>.</p>
+
+<form method="post" id="sliderForm">
+
+    <div style="margin-bottom: 25px;">
+        <label><strong>Practice slider</strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: 40&ndash;60</small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider_exp1"
+                 data-min="0"
+                 data-max="100"
+                 data-locking="false">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider_exp1">—</span>
+        </div>
+
+        <input type="hidden" name="slider_exp1" id="hidden_slider_exp1">
+    </div>
+
+  <p>Recall that the two versions of the task (easy and hard) differ only in the size of the numerical range within which the marker must be positioned.</p>
+
+<button class="btn btn-primary" type="submit">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 8 · Slider Task</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>You have been assigned the <strong><span class="preview-var">[difficulty]</span></strong> version of the slider task.</p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least <span class="preview-var">[pass_threshold]</span> of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All <span class="preview-var">[pass_threshold]</span> sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<form method="post" id="sliderForm">
+
+    
+    <div style="margin-bottom: 28px;">
+        <label><strong>Slider <span class="preview-var">[s.num]</span></strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: <span class="preview-var">[s.min_val]</span>&ndash;<span class="preview-var">[s.max_val]</span></small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider<span class="preview-var">[s.num]</span>"
+                 data-min="0"
+                 data-max="100"
+                 data-valid-min="<span class="preview-var">[s.min_val]</span>"
+                 data-valid-max="<span class="preview-var">[s.max_val]</span>">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider<span class="preview-var">[s.num]</span>">—</span>
+            <span class="slider-status" id="status_slider<span class="preview-var">[s.num]</span>"></span>
+        </div>
+
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>" id="hidden_slider<span class="preview-var">[s.num]</span>">
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>_attempts"
+               id="attempts_slider<span class="preview-var">[s.num]</span>" value="0">
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
+    <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
+        Please click each slider at least once to begin.
+    </span>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 9 · Slider Task Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
+
+<table class="likert-table" style="margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; min-width:80px;">Slider</th>
+            <th>Final placement</th>
+            <th>Valid range</th>
+            <th>Correct?</th>
+            <th>Attempts</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[s.num]</span></td>
+            <td><span class="preview-var">[s.value]</span></td>
+            <td><span class="preview-var">[s.min_val]</span>–<span class="preview-var">[s.max_val]</span></td>
+            <td>
+                <span style="color:var(--green); font-weight:600;">✓</span><span style="color:var(--red); font-weight:600;">✗</span>
+            </td>
+            <td><span class="preview-var">[s.attempts]</span></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p><strong>Sliders positioned correctly: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: <span class="preview-var">[total_attempts]</span>.</strong></p>
+
+<p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
+<p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>dictator  (treatment T4)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 10 · Part 3 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 3 of the study now begins. You will be randomly and anonymously paired with <strong>another participant</strong>.</p>
+<p>The independent participant who assigned the tasks in Part 2 does not take part in this part of the study.</p>
+
+<p>You will be asked to make decisions across three rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
+
+<p>Each round presents a different decision situation, referred to throughout as a <em>scenario</em>. Both participants will record their decisions for every scenario; one participant will be randomly designated as the <em>allocator</em> at the end of Part 3, and that participant's decision in one randomly selected round (and, where applicable, scenario) will determine the payoffs for both.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 11 · Round 1 – Baseline Allocation</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under the scenario below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> to allocate. The two amounts must together equal the endowment.</p>
+
+<div style="margin-bottom: 15px;">
+    <label><strong>You</strong></label><br>
+    <input type="number" name="choice_round_1a" id="r1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+<div style="margin-bottom: 15px;">
+    <label><strong>Other participant</strong></label><br>
+    <input type="number" name="choice_round_1b" id="r1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+
+<div class="sum-box">
+    Total: <strong><span id="totalSum">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+    <span id="allocWarning" style="color:var(--red); display:none;"></span>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 12 · Round 2 – Group-Identity Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant is from your own painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[own_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant is from the other painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[other_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 13 · Round 3 – Task-Difficulty Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant previously completed the <em>easy</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant previously completed the <em>hard</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 14 · Part 3 Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3 Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p style="font-size: 1.05rem;"><span class="preview-var">[expr]</span></p>
+
+<p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
+
+<p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Round</th>
+            <th>Scenario</th>
+            <th style="text-align:left;">The other participant…</th>
+            <th>You kept</th>
+            <th>You allocated</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr style="background-color: rgba(99,102,241,0.12); font-weight: 600;">
+            <td style="text-align:left;"><span class="preview-var">[row.round_num]</span></td>
+            <td><span class="preview-var">[row.scenario_label]</span></td>
+            <td style="text-align:left;"><span class="preview-var">[row.context]</span></td>
+            <td><span class="preview-var">[row.kept]</span> EMU</td>
+            <td><span class="preview-var">[row.sent]</span> EMU</td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+    The selected row was: <strong>Round <span class="preview-var">[selected_round]</span>, Scenario <span class="preview-var">[selected_scenario]</span> (<span class="preview-var">[scenario_desc]</span>)</strong>.
+</p>
+
+<div class="section-block">
+    <div class="section-title">Your role in this pair</div>
+    
+        <p>You were randomly assigned the role of <strong>allocator</strong>. Your decision in the selected row determined the payoffs for both participants.</p>
+        <p>You kept <strong><span class="preview-var">[kept]</span> EMU</strong> for yourself and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to the other participant.</p>
+    
+        <p>You were randomly assigned the role of <strong>recipient</strong>. The other participant's decision in the selected row determined the payoffs.</p>
+        <p>The other participant kept <strong><span class="preview-var">[kept]</span> EMU</strong> for themselves and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to you.</p>
+    
+</div>
+
+<p>Your payoff from Part 3 is <strong><span class="preview-var">[my_payoff]</span> EMU</strong>.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 15 · Total Payoffs & Exchange Rate</div>
+<div class="page-shell">
+  <h2 class="page-title">Study summary and total payoffs</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong><span class="preview-var">[row.part]</span></strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;"><span class="preview-var">[row.heading]</span></span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                
+                    <div style="margin-bottom: 4px;"><span class="preview-var">[expr]</span></div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+            </td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p>The table below summarises your payoff in each part of the study.</p>
+
+<table class="likert-table" style="width: auto; margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Part</th>
+            <th>Payoff (EMU)</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            <td><strong><span class="preview-var">[amount]</span></strong></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        <tr>
+            <td style="text-align:left;"><strong>Total</strong></td>
+            <td><strong><span class="preview-var">[total_payoff]</span></strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The exchange rate is <strong>£1 = <span class="preview-var">[exchange_rate]</span> EMU</strong>.</p>
+<p>Your total earnings from this study are <strong>£<span class="preview-var">[earnings_gbp]</span></strong>.</p>
+<p>Your payment will be transferred via Prolific.</p>
+
+<p>You will now be asked to complete a short survey.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>postExp_survey  (treatment T4)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 16 · Survey – Familiarity with Artists</div>
+<div class="page-shell">
+  <h2 class="page-title">Final survey</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please respond to the following questions. Your responses will be used for the purposes of this study only and will not be reported in any individually identifiable form.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[question_1 label]</em></label><br>
+    <span class="preview-var">[question_1 field]</span>
+</div>
+
+<div style="margin-top: 40px;"></div>
+
+<p>Prior to this study, how familiar were you with the paintings of the following artists?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Artist</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 17 · Survey – Group & Task Feelings</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>Please indicate the extent to which you agree with each of the following statements regarding your group and the task assignment you have just received.</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Statement</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 18 · Survey – Emotions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Group and the Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>At this moment, to what extent do you feel each of the following emotions?</p>
+
+<table class="likert-table">
+    <thead>
+        <tr>
+            <th>Emotion</th>
+            
+            <th><span class="preview-var">[choice]</span></th>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            
+            <td>
+                <input type="radio" name="<span class="preview-var">[field_name]</span>" value="<span class="preview-var">[choice]</span>">
+            </td>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<div style="margin-top: 40px;"></div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 19 · Survey – Allocation Task Questions</div>
+<div class="page-shell">
+  <h2 class="page-title">Questions about the Allocation Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+<p>The following questions concern the allocation task completed in Part 3 of this study. Please respond to each question.</p>
+
+<!-- Question 12 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_12 label]</em></label><br>
+    <span class="preview-var">[question_12 field]</span>
+    <div id="q12_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_12_other" id="question_12_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 13 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_13 label]</em></label><br>
+    <span class="preview-var">[question_13 field]</span>
+</div>
+
+<!-- Question 14a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14a label]</em></label><br>
+    <span class="preview-var">[question_14a field]</span>
+    <div id="q14a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14a_other" id="question_14a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 14b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_14b label]</em></label><br>
+    <span class="preview-var">[question_14b field]</span>
+    <div id="q14b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_14b_other" id="question_14b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 15 -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_15 label]</em></label><br>
+    <span class="preview-var">[question_15 field]</span>
+</div>
+
+<!-- Question 16a -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16a label]</em></label><br>
+    <span class="preview-var">[question_16a field]</span>
+    <div id="q16a_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16a_other" id="question_16a_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<!-- Question 16b -->
+<div style="margin-bottom: 20px;">
+    <label><em>[question_16b label]</em></label><br>
+    <span class="preview-var">[question_16b field]</span>
+    <div id="q16b_other_box" style="display:none; margin-top:6px;">
+        <input type="text" name="question_16b_other" id="question_16b_other"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 20 · Demographics</div>
+<div class="page-shell">
+  <h2 class="page-title">Some Questions About You</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<div style="margin-bottom: 20px;">
+    <label><em>[age label]</em></label><br>
+    <span class="preview-var">[age field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[gender label]</em></label><br>
+    <span class="preview-var">[gender field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[education label]</em></label><br>
+    <span class="preview-var">[education field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[sibling label]</em></label><br>
+    <span class="preview-var">[sibling field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[economics_count label]</em></label><br>
+    <span class="preview-var">[economics_count field]</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[background label]</em></label><br>
+    <span class="preview-var">[background field]</span>
+    <div id="background_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="background_specify" id="background_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[donation label]</em></label><br>
+    <span class="preview-var">[donation field]</span>
+    <div id="donation_specify_box" style="display:none; margin-top:6px;">
+        <input type="text" name="donation_specify" id="donation_specify"
+               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 21 · Thank You</div>
+<div class="page-shell">
+  <h2 class="page-title">Thank you!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study. Please click the blue arrow button below to continue. You will be redirected to the completion page.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT T5</div>
+  <div class="treatment-banner-desc">identity, spectator exclusion</div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>painting_choice  (treatment T5)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 1 · Welcome & Consent</div>
+<div class="page-shell">
+  <h2 class="page-title">Welcome!</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Thank you for participating in this study on decision-making.</p>
+
+<p>Over the course of this study you will earn money. The amount you earn depends on your own decisions, the decisions of other participants, and an element of chance.</p>
+
+<p>Earnings throughout the study are denominated in Experimental Monetary Units (EMU). Your final payoff will be calculated in EMU and converted to pounds at the end of the study, at a rate of 100 EMU = £X.</p>
+
+<p>The study is divided into three parts. Your total earnings will be the sum of your payoffs across the three parts. Instructions for each part will be displayed when you reach it. At the end of the study you will be asked to complete a short survey.</p>
+
+<div style="margin-top: 40px;"></div>
+
+<p>We appreciate the time you are taking to participate. If you have any questions or comments, please contact: XXX.</p>
+
+<div style="margin-bottom: 20px;">
+    <label><em>[consent label]</em></label><br>
+    <span class="preview-var">[consent field]</span>
+</div>
+
+<div id="not-proceed-message" style="display:none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #6c757d;">
+    <p>You have indicated that you do not wish to proceed. Thank you for your consideration.</p>
+</div>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 2 · Part 1 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>In Part 1 you will be shown five pairs of paintings by two different artists. For each pair, you will be asked to indicate which painting you prefer. On the basis of your responses, you will be assigned to one of two groups corresponding to the artist you prefer overall.</p>
+
+<p>Once Part 1 is complete, instructions for the subsequent parts of the study will be provided.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 3 · Painting Preferences</div>
+<div class="page-shell">
+  <h2 class="page-title">Painting Preferences</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>For each pair below, please indicate which painting you prefer by selecting either <strong>A</strong> or <strong>B</strong>. Once all participants have submitted their responses, you will be privately informed of your group assignment.</p>
+
+<p>There are no right or wrong answers. Please base your choices solely on your own preferences.</p>
+
+<form method="post">
+
+    
+        <div style="margin-bottom: 30px;">
+            <p><strong>Pair <span class="preview-var">[i]</span></strong></p>
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <label>
+                    {# The image shown on the A side depends on which letter is
+                       mapped to the Klee painting for this pair. #}
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="A" required> A
+                </label>
+                <label>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_B.jpg" width="250"><br>
+                    
+                        <img src="/static/painting_choice/pair<span class="preview-var">[i]</span>_A.jpg" width="250"><br>
+                    
+                    <input type="radio" name="painting_choice_<span class="preview-var">[i]</span>" value="B" required> B
+                </label>
+            </div>
+        </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 4 · Group Assignment</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Painting Group</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>
+On the basis of your choices, you prefer the paintings of
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span>.
+</p>
+
+<p>You have been assigned to the
+<span class="tag-kleetag-kandinsky"><span class="preview-var">[painting_group]</span></span> group for the remainder of the study.
+</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 5 · Reasons for Choice</div>
+<div class="page-shell">
+  <h2 class="page-title">Reasons for choice</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p><em>[explanation label]</em></p>
+<p><em>More than one option may be selected.</em></p>
+
+<!-- Hidden inputs that oTree reads on form submit -->
+<input type="hidden" name="explanation" id="explanation_hidden">
+<input type="hidden" name="explanation_other_text" id="explanation_other_hidden">
+
+<div id="explanation-options" style="margin-bottom: 20px;">
+    
+    <div style="margin-bottom: 10px;">
+        <input type="checkbox" id="exp_option_<span class="preview-var">1</span>" value="<span class="preview-var">[option]</span>" onchange="updateExplanation()">
+        <label for="exp_option_<span class="preview-var">1</span>"><span class="preview-var">[option]</span></label>
+        
+        <br>
+        <input type="text" id="other_text_input" placeholder="Please specify..."
+               style="display:none; margin-top: 5px; width: 300px; padding: 4px 8px;">
+        
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>counting_matrix  (treatment T5)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 6 · Part 2 Instructions (all treatments)</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 2 of the study now begins.</p>
+
+<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+
+<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+
+    {# T5 — identity, spectator exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group. The only information available to this independent participant is the painting-group affiliation of each of the two participants.</p>
+
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+
+    <button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 7 · Slider Practice Round</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task Practice Round</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
+
+<p>Please position the marker within the range <strong>40&ndash;60</strong>.</p>
+
+<form method="post" id="sliderForm">
+
+    <div style="margin-bottom: 25px;">
+        <label><strong>Practice slider</strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: 40&ndash;60</small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider_exp1"
+                 data-min="0"
+                 data-max="100"
+                 data-locking="false">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider_exp1">—</span>
+        </div>
+
+        <input type="hidden" name="slider_exp1" id="hidden_slider_exp1">
+    </div>
+
+  <p>Recall that the two versions of the task (easy and hard) differ only in the size of the numerical range within which the marker must be positioned.</p>
+
+<button class="btn btn-primary" type="submit">Next</button>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 8 · Slider Task</div>
+<div class="page-shell">
+  <h2 class="page-title">Slider Task</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>You have been assigned the <strong><span class="preview-var">[difficulty]</span></strong> version of the slider task.</p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least <span class="preview-var">[pass_threshold]</span> of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All <span class="preview-var">[pass_threshold]</span> sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+
+<form method="post" id="sliderForm">
+
+    
+    <div style="margin-bottom: 28px;">
+        <label><strong>Slider <span class="preview-var">[s.num]</span></strong></label><br>
+        <small style="color: var(--text-muted);">Valid range: <span class="preview-var">[s.min_val]</span>&ndash;<span class="preview-var">[s.max_val]</span></small>
+
+        <div class="click-slider-row">
+            <div class="click-slider"
+                 data-target="slider<span class="preview-var">[s.num]</span>"
+                 data-min="0"
+                 data-max="100"
+                 data-valid-min="<span class="preview-var">[s.min_val]</span>"
+                 data-valid-max="<span class="preview-var">[s.max_val]</span>">
+                <div class="click-slider-track"></div>
+            </div>
+            <span class="click-slider-readout" id="readout_slider<span class="preview-var">[s.num]</span>">—</span>
+            <span class="slider-status" id="status_slider<span class="preview-var">[s.num]</span>"></span>
+        </div>
+
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>" id="hidden_slider<span class="preview-var">[s.num]</span>">
+        <input type="hidden" name="slider<span class="preview-var">[s.num]</span>_attempts"
+               id="attempts_slider<span class="preview-var">[s.num]</span>" value="0">
+    </div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
+    <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
+        Please click each slider at least once to begin.
+    </span>
+</form>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 9 · Slider Task Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Your Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
+
+<table class="likert-table" style="margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; min-width:80px;">Slider</th>
+            <th>Final placement</th>
+            <th>Valid range</th>
+            <th>Correct?</th>
+            <th>Attempts</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[s.num]</span></td>
+            <td><span class="preview-var">[s.value]</span></td>
+            <td><span class="preview-var">[s.min_val]</span>–<span class="preview-var">[s.max_val]</span></td>
+            <td>
+                <span style="color:var(--green); font-weight:600;">✓</span><span style="color:var(--red); font-weight:600;">✗</span>
+            </td>
+            <td><span class="preview-var">[s.attempts]</span></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p><strong>Sliders positioned correctly: <span class="preview-var">[correct_count]</span> out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: <span class="preview-var">[total_attempts]</span>.</strong></p>
+
+<p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
+<p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>dictator  (treatment T5)</span><hr>
+</div>
+
+
+<div class="screen-label">Screen 10 · Part 3 Introduction</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Part 3 of the study now begins. You will be randomly and anonymously paired with <strong>another participant</strong>.</p>
+<p>The independent participant who assigned the tasks in Part 2 does not take part in this part of the study.</p>
+
+<p>You will be asked to make decisions across three rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
+
+<p>Each round presents a different decision situation, referred to throughout as a <em>scenario</em>. Both participants will record their decisions for every scenario; one participant will be randomly designated as the <em>allocator</em> at the end of Part 3, and that participant's decision in one randomly selected round (and, where applicable, scenario) will determine the payoffs for both.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 11 · Round 1 – Baseline Allocation</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 1</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under the scenario below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> to allocate. The two amounts must together equal the endowment.</p>
+
+<div style="margin-bottom: 15px;">
+    <label><strong>You</strong></label><br>
+    <input type="number" name="choice_round_1a" id="r1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+<div style="margin-bottom: 15px;">
+    <label><strong>Other participant</strong></label><br>
+    <input type="number" name="choice_round_1b" id="r1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+           style="width:100px;" oninput="updateSum()"> EMU
+</div>
+
+<div class="sum-box">
+    Total: <strong><span id="totalSum">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+    <span id="allocWarning" style="color:var(--red); display:none;"></span>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 12 · Round 2 – Group-Identity Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 2</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant is from your own painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[own_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant is from the other painting group
+        (<span class="tag-kleetag-kandinsky"><span class="preview-var">[other_group]</span></span>).</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_2_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_2_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 13 · Round 3 – Task-Difficulty Scenarios</div>
+<div class="page-shell">
+  <h2 class="page-title">Round 3</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>Please indicate how many EMU you would keep for yourself and how many you would allocate to the other participant <em>under each of the two scenarios below</em>.</p>
+<p>You have an endowment of <strong><span class="preview-var">[endowment]</span> EMU</strong> in each scenario. The two amounts must together equal the endowment in every scenario.</p>
+
+<div class="section-block">
+    <div class="section-title">Scenario 1</div>
+    <p>The other participant previously completed the <em>easy</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_1a" id="s1a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_1b" id="s1b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s1a','s1b','sum1','warn1')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum1">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn1" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<div class="section-block">
+    <div class="section-title">Scenario 2</div>
+    <p>The other participant previously completed the <em>hard</em> version of the slider task.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label><strong>You</strong></label><br>
+        <input type="number" name="choice_round_3_2a" id="s2a" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label><strong>Other participant</strong></label><br>
+        <input type="number" name="choice_round_3_2b" id="s2b" min="0" max="<span class="preview-var">[endowment]</span>" value="0"
+               style="width:100px;" oninput="updateSum('s2a','s2b','sum2','warn2')"> EMU
+    </div>
+    <div class="sum-box">
+        Total: <strong><span id="sum2">0</span> / <span class="preview-var">[endowment]</span> EMU</strong>
+        <span id="warn2" style="color:var(--red); display:none;"></span>
+    </div>
+</div>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 14 · Part 3 Results</div>
+<div class="page-shell">
+  <h2 class="page-title">Part 3 Results</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p style="font-size: 1.05rem;"><span class="preview-var">[expr]</span></p>
+
+<p>The structure of the allocation task is shown below. Each row corresponds to one round and (where applicable) one scenario. The figures shown are <em>your own</em> allocation decisions across all five rows.</p>
+
+<p>One row was randomly selected to determine your Part 3 payoff. The selected row is highlighted.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Round</th>
+            <th>Scenario</th>
+            <th style="text-align:left;">The other participant…</th>
+            <th>You kept</th>
+            <th>You allocated</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr style="background-color: rgba(99,102,241,0.12); font-weight: 600;">
+            <td style="text-align:left;"><span class="preview-var">[row.round_num]</span></td>
+            <td><span class="preview-var">[row.scenario_label]</span></td>
+            <td style="text-align:left;"><span class="preview-var">[row.context]</span></td>
+            <td><span class="preview-var">[row.kept]</span> EMU</td>
+            <td><span class="preview-var">[row.sent]</span> EMU</td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+    The selected row was: <strong>Round <span class="preview-var">[selected_round]</span>, Scenario <span class="preview-var">[selected_scenario]</span> (<span class="preview-var">[scenario_desc]</span>)</strong>.
+</p>
+
+<div class="section-block">
+    <div class="section-title">Your role in this pair</div>
+    
+        <p>You were randomly assigned the role of <strong>allocator</strong>. Your decision in the selected row determined the payoffs for both participants.</p>
+        <p>You kept <strong><span class="preview-var">[kept]</span> EMU</strong> for yourself and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to the other participant.</p>
+    
+        <p>You were randomly assigned the role of <strong>recipient</strong>. The other participant's decision in the selected row determined the payoffs.</p>
+        <p>The other participant kept <strong><span class="preview-var">[kept]</span> EMU</strong> for themselves and allocated <strong><span class="preview-var">[sent]</span> EMU</strong> to you.</p>
+    
+</div>
+
+<p>Your payoff from Part 3 is <strong><span class="preview-var">[my_payoff]</span> EMU</strong>.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="screen-label">Screen 15 · Total Payoffs & Exchange Rate</div>
+<div class="page-shell">
+  <h2 class="page-title">Study summary and total payoffs</h2>
+  <div class="page-body">
+    <div class="content-card">
+
+<p>The table below summarises what happened in each part of the study.</p>
+
+<table class="likert-table" style="margin-bottom: 24px;">
+    <thead>
+        <tr>
+            <th style="text-align:left; width:120px;">Part</th>
+            <th style="text-align:left;">What happened</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left; vertical-align:top;">
+                <strong><span class="preview-var">[row.part]</span></strong><br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;"><span class="preview-var">[row.heading]</span></span>
+            </td>
+            <td style="text-align:left; vertical-align:top;">
+                
+                    <div style="margin-bottom: 4px;"><span class="preview-var">[expr]</span></div>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+            </td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+    </tbody>
+</table>
+
+<p>The table below summarises your payoff in each part of the study.</p>
+
+<table class="likert-table" style="width: auto; margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Part</th>
+            <th>Payoff (EMU)</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td style="text-align:left;"><span class="preview-var">[label]</span></td>
+            <td><strong><span class="preview-var">[amount]</span></strong></td>
+        </tr>
+<span class="preview-loop">⋯ repeats for each item ⋯</span>
+
+        <tr>
+            <td style="text-align:left;"><strong>Total</strong></td>
+            <td><strong><span class="preview-var">[total_payoff]</span></strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>The exchange rate is <strong>£1 = <span class="preview-var">[exchange_rate]</span> EMU</strong>.</p>
+<p>Your total earnings from this study are <strong>£<span class="preview-var">[earnings_gbp]</span></strong>.</p>
+<p>Your payment will be transferred via Prolific.</p>
+
+<p>You will now be asked to complete a short survey.</p>
+
+<button class="btn-primary" disabled>Next →</button>
+
+</div>
+  </div>
+</div>
+
+
+<div class="app-divider">
+  <hr><span>postExp_survey  (treatment T5)</span><hr>
 </div>
 
 
@@ -1420,7 +5118,7 @@ On the basis of your choices, you prefer the paintings of
 
 
 <div class="preview-footer">
-  Social Exclusion Experiment &middot; Full Preview &middot; June 2026<br>
+  Social Exclusion Experiment &middot; Full Preview &middot; October 2026<br>
   <span style="font-size:0.72rem;">
     Static text is read directly from your template files.
     <span class="preview-var" style="font-size:0.72rem;">[placeholders]</span>

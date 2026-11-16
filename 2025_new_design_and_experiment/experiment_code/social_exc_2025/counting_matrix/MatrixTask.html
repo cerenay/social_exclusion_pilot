@@ -7,9 +7,20 @@
 {% block content %}
 <div class="content-card">
 
+{% if treatment == 't3' %}
+<p>You will now complete the slider task.</p>
+{% else %}
 <p>You have been assigned the <strong>{{ difficulty }}</strong> version of the slider task.</p>
+{% if source_phrase %}
+<p>{{ source_phrase|safe }}</p>
+{% endif %}
+{% endif %}
 
-<p>For each slider below, position the marker within the indicated valid range by <strong>clicking once</strong> at the desired point on the track. Each slider locks after the first click and cannot be adjusted thereafter.</p>
+{% if difficulty == 'easy' %}
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>At least {{ pass_threshold }} of the 5 sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+{% else %}
+<p>For each slider below, position the marker within the indicated valid range by <strong>clicking</strong> at the desired point on the track. If a placement falls outside the valid range, the slider will unlock so that a new attempt can be made. Each slider must be clicked at least once. <strong>All {{ pass_threshold }} sliders must be positioned within their valid ranges before the task can be submitted.</strong></p>
+{% endif %}
 
 <form method="post" id="sliderForm">
 
@@ -23,19 +34,23 @@
                  data-target="slider{{ s.num }}"
                  data-min="0"
                  data-max="100"
-                 data-locking="true">
+                 data-valid-min="{{ s.min_val }}"
+                 data-valid-max="{{ s.max_val }}">
                 <div class="click-slider-track"></div>
             </div>
             <span class="click-slider-readout" id="readout_slider{{ s.num }}">—</span>
+            <span class="slider-status" id="status_slider{{ s.num }}"></span>
         </div>
 
         <input type="hidden" name="slider{{ s.num }}" id="hidden_slider{{ s.num }}">
+        <input type="hidden" name="slider{{ s.num }}_attempts"
+               id="attempts_slider{{ s.num }}" value="0">
     </div>
     {% endfor %}
 
     <button class="btn btn-primary" id="nextBtn" type="submit" disabled>Next</button>
     <span id="nextHint" style="margin-left: 10px; color: var(--text-muted); font-size: 0.9em;">
-        Please place all five sliders before continuing.
+        Please click each slider at least once to begin.
     </span>
 </form>
 
@@ -43,44 +58,53 @@
 
 <script>
 (function () {
-    const placedTargets = new Set();
-    const TOTAL_SLIDERS = {{ slider_ranges|length }};
+    const TOTAL_SLIDERS  = {{ slider_ranges|length }};
+    const PASS_THRESHOLD = {{ pass_threshold }};
+    const SHOW_LABELS    = {% if show_labels %}true{% else %}false{% endif %};
+    const TICK_POSITIONS = [{{ tick_positions_js }}];
 
-    function buildTicks(track, min, max) {
-        const ticks = [0, 25, 50, 75, 100];
-        ticks.forEach(function (t) {
+    function buildTicks(track) {
+        TICK_POSITIONS.forEach(function (t) {
             const tick = document.createElement('div');
             tick.className = 'click-slider-tick';
             tick.style.left = t + '%';
             track.appendChild(tick);
-            const label = document.createElement('div');
-            label.className = 'click-slider-tick-label';
-            label.style.left = t + '%';
-            label.textContent = t;
-            track.parentNode.appendChild(label);
+            if (SHOW_LABELS) {
+                const label = document.createElement('div');
+                label.className = 'click-slider-tick-label';
+                label.style.left = t + '%';
+                label.textContent = t;
+                track.parentNode.appendChild(label);
+            }
         });
     }
 
     function initClickSlider(container) {
-        const track = container.querySelector('.click-slider-track');
-        const min = parseInt(container.dataset.min, 10);
-        const max = parseInt(container.dataset.max, 10);
+        const track    = container.querySelector('.click-slider-track');
+        const min      = parseInt(container.dataset.min, 10);
+        const max      = parseInt(container.dataset.max, 10);
+        const validMin = parseInt(container.dataset.validMin, 10);
+        const validMax = parseInt(container.dataset.validMax, 10);
         const targetId = container.dataset.target;
-        const locking = container.dataset.locking === 'true';
-        const readout = document.getElementById('readout_' + targetId);
-        const hidden = document.getElementById('hidden_' + targetId);
+        const readout  = document.getElementById('readout_' + targetId);
+        const hidden   = document.getElementById('hidden_'  + targetId);
+        const attempts = document.getElementById('attempts_' + targetId);
+        const status   = document.getElementById('status_' + targetId);
         let locked = false;
 
-        buildTicks(track, min, max);
+        buildTicks(track);
 
         track.addEventListener('click', function (e) {
             if (locked) return;
+
+            // Compute the clicked value from the click's x-coordinate.
             const rect = track.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const pct = Math.max(0, Math.min(1, x / rect.width));
+            const x    = e.clientX - rect.left;
+            const pct  = Math.max(0, Math.min(1, x / rect.width));
             const value = Math.round(min + pct * (max - min));
             const visualPct = (value - min) / (max - min);
 
+            // Position the marker.
             let thumb = track.querySelector('.click-slider-thumb');
             if (!thumb) {
                 thumb = document.createElement('div');
@@ -89,23 +113,53 @@
             }
             thumb.style.left = (visualPct * 100) + '%';
 
+            // Record value + increment attempt counter.
             readout.textContent = value;
             hidden.value = value;
+            attempts.value = parseInt(attempts.value, 10) + 1;
 
-            if (locking) {
+            // Check correctness; lock only if correct.
+            const isCorrect = (value >= validMin && value <= validMax);
+            if (isCorrect) {
                 locked = true;
                 track.classList.add('locked');
+                status.textContent = '✓ correct';
+                status.className = 'slider-status slider-status-ok';
+            } else {
+                status.textContent = '✗ outside range — try again';
+                status.className = 'slider-status slider-status-bad';
             }
 
-            placedTargets.add(targetId);
             refreshNext();
         });
     }
 
     function refreshNext() {
-        const btn = document.getElementById('nextBtn');
+        // Enable the Next button only when (a) every slider has been clicked
+        // at least once (baseline effort) and (b) the number of correct
+        // placements has reached the difficulty-specific pass threshold.
+        let clickedCount = 0;
+        document.querySelectorAll('input[type="hidden"][id^="hidden_slider"]')
+            .forEach(function (inp) {
+                if (inp.value !== '' && inp.value !== null) clickedCount += 1;
+            });
+        const correctCount = document.querySelectorAll('.click-slider-track.locked').length;
+
+        const btn  = document.getElementById('nextBtn');
         const hint = document.getElementById('nextHint');
-        if (placedTargets.size >= TOTAL_SLIDERS) {
+
+        if (clickedCount < TOTAL_SLIDERS) {
+            btn.disabled = true;
+            hint.textContent = 'Please click each of the ' + TOTAL_SLIDERS +
+                ' sliders at least once (' + clickedCount + '/' + TOTAL_SLIDERS + ' clicked).';
+            hint.style.display = 'inline';
+        } else if (correctCount < PASS_THRESHOLD) {
+            btn.disabled = true;
+            hint.textContent = 'At least ' + PASS_THRESHOLD + ' of ' + TOTAL_SLIDERS +
+                ' sliders must be within their valid ranges (' +
+                correctCount + '/' + PASS_THRESHOLD + ' correct).';
+            hint.style.display = 'inline';
+        } else {
             btn.disabled = false;
             hint.style.display = 'none';
         }

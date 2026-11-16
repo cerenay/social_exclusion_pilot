@@ -7,15 +7,16 @@
 {% block content %}
 <div class="content-card">
 
-<p>The slider task is now complete. Your responses are summarised below.</p>
+<p>The slider task is now complete. The table below summarises the final placement, the correctness, and the number of attempts required for each slider.</p>
 
 <table class="likert-table" style="margin-bottom: 20px;">
     <thead>
         <tr>
             <th style="text-align:left; min-width:80px;">Slider</th>
-            <th>Your answer</th>
+            <th>Final placement</th>
             <th>Valid range</th>
             <th>Correct?</th>
+            <th>Attempts</th>
         </tr>
     </thead>
     <tbody>
@@ -27,12 +28,14 @@
             <td>
                 {% if s.correct %}<span style="color:var(--green); font-weight:600;">✓</span>{% else %}<span style="color:var(--red); font-weight:600;">✗</span>{% endif %}
             </td>
+            <td>{{ s.attempts }}</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
 
-<p><strong>Number of correct answers: {{ correct_count }} out of 5.</strong></p>
+<p><strong>Sliders positioned correctly: {{ correct_count }} out of 5.</strong></p>
+<p><strong>Total attempts across all five sliders: {{ total_attempts }}.</strong></p>
 
 <p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
 <p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>

@@ -1,5 +1,6 @@
 from otree.api import *
 import random
+import time
 
 
 doc = """
@@ -22,6 +23,27 @@ class Subsession(BaseSubsession):
     pass
 
 
+def _count_formed_pairs_by_cell(subsession):
+    """Count (treatment, pair_type) cells across groups that have actually
+    been formed by GBAT. Pre-existing placeholder groups (that oTree
+    creates at session start when PLAYERS_PER_GROUP is a concrete number)
+    are NOT counted — they would otherwise look like fully-paired cells
+    and block the real pairing from running.
+    """
+    counts = {(t, pt): 0 for t in TREATMENTS for pt in PAIR_TYPES}
+    for grp in subsession.get_groups():
+        if not grp.field_maybe_none('is_paired'):
+            continue
+        players = list(grp.get_players())
+        if len(players) < 2:
+            continue
+        trt = players[0].participant.vars.get('treatment', '')
+        pt = _pair_type_of(players[0], players[1])
+        if trt in TREATMENTS and pt in PAIR_TYPES:
+            counts[(trt, pt)] += 1
+    return counts
+
+
 class Group(BaseGroup):
     selected_round = models.IntegerField()
     # Only meaningful for selected_round == 2 or 3; otherwise defaulted to 1.
@@ -31,13 +53,34 @@ class Group(BaseGroup):
     # randomly designated as the realised allocator at payoff time. Until
     # set_payoffs runs, this is unset and Player.role() returns "".
     allocator_id = models.IntegerField()
+    # Marker set by GroupingWaitPage.after_all_players_arrive, indicating
+    # this group was actually formed by the opportunistic pairing method.
+    # Pre-existing placeholder groups (created by oTree at session start)
+    # have is_paired=False and are excluded from the pair-type count.
+    is_paired = models.BooleanField(default=False)
+    # True if this group contains only one real participant (no partner was
+    # available within the Prolific wait timeout). In that case the lone
+    # participant is treated as the allocator; there is no recipient and
+    # the participant's own kept amount is their Part 3 payoff.
+    is_solo = models.BooleanField(default=False)
 
     def set_payoffs(self):
-        # Randomly designate one of the two players as the realised allocator.
-        self.allocator_id = random.choice([1, 2])
         players = self.get_players()
-        allocator = next(p for p in players if p.id_in_group == self.allocator_id)
-        recipient = next(p for p in players if p.id_in_group != self.allocator_id)
+
+        if self.is_solo or len(players) < 2:
+            # Solo participant: no partner was available within the wait
+            # timeout. The lone participant is treated as the allocator;
+            # their kept amount in the randomly selected round is their
+            # Part 3 payoff. There is no recipient.
+            self.is_solo = True
+            self.allocator_id = players[0].id_in_group
+            allocator = players[0]
+            recipient = None
+        else:
+            # Normal pair: randomly designate one as allocator.
+            self.allocator_id = random.choice([1, 2])
+            allocator = next(p for p in players if p.id_in_group == self.allocator_id)
+            recipient = next(p for p in players if p.id_in_group != self.allocator_id)
 
         # Randomly pick which round (1, 2, or 3) determines payoffs.
         self.selected_round = random.randint(1, C.ROUNDS)
@@ -59,7 +102,8 @@ class Group(BaseGroup):
             )
 
         allocator.payoff = kept
-        recipient.payoff = sent
+        if recipient is not None:
+            recipient.payoff = sent
 
 
 class Player(BasePlayer):
@@ -87,7 +131,175 @@ class Player(BasePlayer):
         return "allocator" if self.id_in_group == allocator_id else "recipient"
 
 
+# ---- Prolific-safe pairing ----------------------------------------------
+# Seconds a lone participant can wait on the GroupingWaitPage before we give
+# up looking for an on-target partner and either pair them with any waiting
+# participant (if one is present) or form a size-1 solo group.
+SOLO_TIMEOUT_SECONDS = 60
+
+
+def _needed_partner_group(own_group, target_pair_type):
+    """Which painting group does this participant's target pair-type require
+    as a partner?  Empty string if the target isn't set yet.
+    """
+    if target_pair_type == 'KK':
+        return 'Klee'
+    if target_pair_type == 'DD':
+        return 'Kandinsky'
+    if target_pair_type == 'KD':
+        # Mixed pair: partner's group is the opposite of own group.
+        return 'Kandinsky' if own_group == 'Klee' else 'Klee'
+    return ''
+
+
+def _try_target_match(waiting_players):
+    """Scan the waiting pool for two participants whose target pair-types
+    and painting groups are mutually compatible. Return the pair if found,
+    otherwise None.
+
+    Two waiting players p1 and p2 match when
+       p1.needed_partner_group == p2.group AND
+       p2.needed_partner_group == p1.group
+    i.e. both players agree on the pair-type they want.
+    """
+    n = len(waiting_players)
+    for i in range(n):
+        p1 = waiting_players[i]
+        pv1 = p1.participant.vars
+        g1, t1 = pv1.get('painting_group', ''), pv1.get('target_pair_type', '')
+        n1 = _needed_partner_group(g1, t1)
+        if not n1:
+            continue
+        for j in range(i + 1, n):
+            p2 = waiting_players[j]
+            pv2 = p2.participant.vars
+            g2, t2 = pv2.get('painting_group', ''), pv2.get('target_pair_type', '')
+            n2 = _needed_partner_group(g2, t2)
+            if not n2:
+                continue
+            if n1 == g2 and n2 == g1:
+                return [p1, p2]
+    return None
+
+
+# Pairing rules for the dictator Part 3:
+#
+#   1. Only consider pairs sharing the same `treatment` (set in Part 1).
+#   2. Among same-treatment pairs that can be formed from the current
+#      pool, prefer the pair whose resulting (treatment, pair_type) cell
+#      is still under the per-treatment target
+#      (session.config['pairs_per_treatment']). Ties broken by current
+#      cell count (least-filled first).
+#   3. If every possible pair in the pool would exceed its cell's target,
+#      wait — the next arrival may unblock things.
+#   4. Solo-fallback: if any waiter has been waiting more than
+#      SOLO_TIMEOUT_SECONDS, pair them with any same-treatment waiter
+#      regardless of target, or make them solo if no same-treatment
+#      waiter is present.
+#
+# `group_by_arrival_time_method` must live at module scope for oTree 5
+# to find it (see Subsession.get_user_defined_target).
+
+PAIR_TYPES = ('KK', 'KD', 'DD')
+TREATMENTS = ('t1', 't2', 't3', 't4', 't5')
+
+
+def _pair_type_of(p1, p2):
+    g1 = p1.participant.vars.get('painting_group', '')
+    g2 = p2.participant.vars.get('painting_group', '')
+    if not g1 or not g2:
+        return None
+    if g1 == 'Klee' and g2 == 'Klee':
+        return 'KK'
+    if g1 == 'Kandinsky' and g2 == 'Kandinsky':
+        return 'DD'
+    return 'KD'
+
+
+def _get_pair_targets(subsession):
+    return subsession.session.config.get(
+        'pairs_per_treatment', {'KK': 5, 'KD': 5, 'DD': 5}
+    )
+
+
+def group_by_arrival_time_method(subsession, waiting_players):
+    now = time.time()
+    for p in waiting_players:
+        if not p.participant.vars.get('dictator_wait_start'):
+            p.participant.vars['dictator_wait_start'] = now
+
+    targets = _get_pair_targets(subsession)
+    counts = _count_formed_pairs_by_cell(subsession)
+
+    # Rules 1-3: opportunistic target-aware matching within treatment.
+    best, best_score = None, None
+    for i, p1 in enumerate(waiting_players):
+        t1 = p1.participant.vars.get('treatment', '')
+        if t1 not in TREATMENTS:
+            continue
+        for p2 in waiting_players[i + 1:]:
+            t2 = p2.participant.vars.get('treatment', '')
+            if t2 != t1:
+                continue
+            pt = _pair_type_of(p1, p2)
+            if pt is None:
+                continue
+            current = counts.get((t1, pt), 0)
+            target  = int(targets.get(pt, 0))
+            if current >= target:
+                continue
+            score = current
+            if best_score is None or score < best_score:
+                best, best_score = (p1, p2), score
+
+    if best:
+        for p in best:
+            p.participant.vars.pop('dictator_wait_start', None)
+        return list(best)
+
+    # Rule 4: timeout fallback.
+    if waiting_players:
+        longest = max(
+            waiting_players,
+            key=lambda p: now - p.participant.vars.get('dictator_wait_start', now),
+        )
+        waited = now - longest.participant.vars.get('dictator_wait_start', now)
+        if waited >= SOLO_TIMEOUT_SECONDS:
+            trt = longest.participant.vars.get('treatment', '')
+            others = [q for q in waiting_players
+                      if q is not longest
+                      and q.participant.vars.get('treatment', '') == trt]
+            if others:
+                partner = others[0]
+                for p in (longest, partner):
+                    p.participant.vars.pop('dictator_wait_start', None)
+                return [longest, partner]
+            longest.participant.vars.pop('dictator_wait_start', None)
+            return [longest]
+
+    return None  # keep waiting
+
+
 # PAGES
+class GroupingWaitPage(WaitPage):
+    """Wait page at the start of Part 3.
+
+    The actual pairing logic lives in the module-level
+    `group_by_arrival_time_method` function above (see the comment there
+    for why it has to be at module scope rather than on this class).
+    """
+    group_by_arrival_time = True
+    body_text = "Waiting for another participant to arrive…"
+
+    @staticmethod
+    def after_all_players_arrive(group):
+        # Stamp the newly-formed group so _count_formed_pairs_by_cell can
+        # tell it apart from oTree's pre-existing placeholder groups.
+        # Solo-fallback groups are marked too; the recorded pair-type is
+        # empty for them and they therefore don't count toward any target.
+        group.is_paired = True
+
+
 class Introduction(Page):
     @staticmethod
     def is_displayed(player):
@@ -207,16 +419,18 @@ SCENARIO_ROWS = [
 ]
 
 
-# Human-readable scenario descriptions used on the Results page so the
-# participant understands which scenario was selected.
+# Human-readable scenario descriptions used on the Results and totPayoffs
+# pages. The sentences are built around these phrases, so they're worded
+# so the full sentence reads naturally; e.g.
+#   "a scenario in which <PHRASE>."
 SCENARIO_TEXT = {
     2: {
-        1: "the other participant is from your painting group",
-        2: "the other participant is from the other painting group",
+        1: "the other participant was from your own painting group",
+        2: "the other participant was from the other painting group",
     },
     3: {
-        1: "the other participant previously completed the easy slider task",
-        2: "the other participant previously completed the hard slider task",
+        1: "the other participant had previously completed the easy slider task",
+        2: "the other participant had previously completed the hard slider task",
     },
 }
 
@@ -253,6 +467,8 @@ class Results(Page):
     @staticmethod
     def vars_for_template(player):
         group = player.group
+        is_solo = bool(group.field_maybe_none('is_solo'))
+
         # Look up the realised allocator by id (set in set_payoffs).
         allocator = next(
             p for p in group.get_players()
@@ -272,6 +488,47 @@ class Results(Page):
             player, selected_round, selected_scenario,
         )
 
+        # ---- Match-summary line at the top ----
+        # Group reveal only for identity treatments (T3, T4, T5).
+        # Task-version reveal only for exclusion treatments (T1, T2, T4, T5);
+        # T3 has no easy/hard distinction so the task phrase is omitted.
+        own_pv = player.participant.vars
+        own_treatment = own_pv.get('treatment', '')
+        show_match_group = own_treatment in ('t3', 't4', 't5')
+        show_match_task  = own_treatment in ('t1', 't2', 't4', 't5')
+
+        match_summary = ''
+        if is_solo:
+            match_summary = (
+                'No other participant was available to be paired with you '
+                'for Part 3.'
+            )
+        else:
+            others = [p for p in group.get_players() if p is not player]
+            if others:
+                match = others[0]
+                match_pv = match.participant.vars
+                match_group = match_pv.get('painting_group', '')
+                match_task  = match_pv.get('task_difficulty', '')
+                have_group = bool(show_match_group and match_group)
+                have_task  = bool(show_match_task and match_task)
+                if have_group and have_task:
+                    match_summary = (
+                        f'Your match in this part of the study was from the '
+                        f'<strong>{match_group}</strong> group and completed the '
+                        f'<strong>{match_task}</strong> version of the slider task.'
+                    )
+                elif have_group:
+                    match_summary = (
+                        f'Your match in this part of the study was from the '
+                        f'<strong>{match_group}</strong> group.'
+                    )
+                elif have_task:
+                    match_summary = (
+                        f'Your match in this part of the study completed the '
+                        f'<strong>{match_task}</strong> version of the slider task.'
+                    )
+
         return dict(
             selected_round=selected_round,
             selected_scenario=selected_scenario,
@@ -281,15 +538,22 @@ class Results(Page):
             role=player.role(),
             my_payoff=player.payoff,
             decision_matrix=decision_matrix,
+            match_summary=match_summary,
+            is_solo=is_solo,
         )
+
+
+ROLE_LABEL = {
+    'allocator': 'the allocator',
+    'recipient': 'the recipient',
+    '':          'unassigned',
+}
 
 
 class totPayoffs(Page):
     @staticmethod
     def vars_for_template(player):
-        # Part 1 (painting choice) is identity formation only => no payoff.
-        # Part 2 (effort task) pays a fixed amount regardless of difficulty.
-        # Part 3 (dictator) payoff comes from the selected-round allocation.
+        # ---- Payoff bookkeeping ----------------------------------------
         part1_payoff = 0
         part2_payoff = 10  # EMU — adjust as needed
         part3_payoff = int(player.payoff)
@@ -299,20 +563,160 @@ class totPayoffs(Page):
         earnings_gbp = total_payoff / exchange_rate
 
         payoff_rows = [
-            ("Part 1 (painting choice)", part1_payoff),
-            ("Part 2 (slider task)", part2_payoff),
-            ("Part 3 (allocation decision)", part3_payoff),
+            ("Part 1 (painting choice)",      int(part1_payoff)),
+            ("Part 2 (slider task)",          int(part2_payoff)),
+            ("Part 3 (allocation decision)",  int(part3_payoff)),
+        ]
+
+        # ---- Full-study summary matrix (participant-facing) ------------
+        pv = player.participant.vars
+
+        # Part 1
+        painting_group = pv.get('painting_group', '')
+
+        # Part 2 — only what the participant themselves experienced
+        task_difficulty = pv.get('task_difficulty', '')
+        treatment       = pv.get('treatment', '')
+        correct_zeros   = int(pv.get('correct_zeros') or 0)
+        total_attempts  = int(pv.get('total_attempts') or 0)
+
+        # Part 3
+        group = player.group
+        is_solo = bool(group.field_maybe_none('is_solo'))
+        selected_round    = group.selected_round
+        selected_scenario = group.selected_scenario
+        allocator = next(
+            p for p in group.get_players() if p.id_in_group == group.allocator_id
+        )
+        kept, sent = _get_choice(allocator, selected_round, selected_scenario)
+        role       = player.role()
+        role_label = ROLE_LABEL.get(role, 'unassigned')
+        scenario_desc = None
+        if selected_round in SCENARIO_TEXT:
+            scenario_desc = SCENARIO_TEXT[selected_round].get(selected_scenario)
+
+        summary_rows = [
+            dict(
+                part    = 'Part 1',
+                heading = 'Painting choice',
+                lines   = [
+                    f'You were assigned to the <strong>{painting_group or "—"}</strong> group.',
+                ],
+            ),
+            dict(
+                part    = 'Part 2',
+                heading = 'Slider task',
+                lines   = _part2_lines(
+                    treatment, task_difficulty, correct_zeros, total_attempts,
+                ),
+            ),
+            dict(
+                part    = 'Part 3',
+                heading = 'Allocation decision',
+                lines   = _part3_lines(
+                    role, role_label, selected_round,
+                    scenario_desc, kept, sent, part3_payoff, is_solo,
+                ),
+            ),
         ]
 
         return dict(
-            payoff_rows=payoff_rows,
-            total_payoff=total_payoff,
-            exchange_rate=exchange_rate,
-            earnings_gbp=f"{earnings_gbp:.2f}",
+            payoff_rows   = payoff_rows,
+            total_payoff  = total_payoff,
+            exchange_rate = exchange_rate,
+            earnings_gbp  = f"{earnings_gbp:.2f}",
+            summary_rows  = summary_rows,
         )
 
 
+def _part2_lines(treatment, task_difficulty, correct_zeros, total_attempts):
+    """Build participant-facing Part 2 summary bullets.
+
+    No treatment labels, no 'assignment mechanism' wording — only what the
+    participant themselves experienced.
+    """
+    lines = []
+    if treatment == 't3':
+        # T3 participants never saw an easy / hard framing.
+        lines.append('You completed the slider task.')
+    elif task_difficulty:
+        lines.append(
+            f'You completed the <strong>{task_difficulty}</strong> version '
+            f'of the slider task.'
+        )
+    else:
+        lines.append('You completed the slider task.')
+    lines.append(
+        f'You placed <strong>{correct_zeros} of 5</strong> sliders within '
+        f'their valid ranges, with a total of <strong>{total_attempts}</strong> '
+        f'attempts across all five sliders.'
+    )
+    return lines
+
+
+def _part3_lines(role, role_label, selected_round, scenario_desc,
+                 kept, sent, part3_payoff, is_solo=False):
+    """Build participant-facing Part 3 summary bullets.
+
+    Currency amounts are cast to int so oTree's "N points" default
+    stringification doesn't collide with the manual "EMU" suffix.
+    """
+    kept_i   = int(kept)
+    sent_i   = int(sent)
+    payoff_i = int(part3_payoff)
+
+    lines = []
+    if is_solo:
+        lines.append(
+            'No other participant was available to be paired with you during '
+            'the allocation task, so you completed Part 3 on your own. Your '
+            'own choices determined your Part 3 payoff.'
+        )
+    else:
+        lines.append(f'You were <strong>{role_label}</strong> in the allocation task.')
+
+    if selected_round == 1:
+        lines.append(
+            'The round randomly selected for payment was <strong>Round 1</strong> '
+            '(the baseline allocation).'
+        )
+    elif scenario_desc:
+        lines.append(
+            f'The round and scenario randomly selected for payment was '
+            f'<strong>Round {selected_round}</strong>, in which '
+            f'{scenario_desc}.'
+        )
+    else:
+        lines.append(
+            f'The round randomly selected for payment was '
+            f'<strong>Round {selected_round}</strong>.'
+        )
+
+    if is_solo:
+        lines.append(
+            f'In that scenario you kept <strong>{kept_i} EMU</strong> for '
+            f'yourself. The <strong>{sent_i} EMU</strong> you would have '
+            f'allocated to another participant was not transferred because no '
+            f'partner was available.'
+        )
+    elif role == 'allocator':
+        lines.append(
+            f'In that scenario you kept <strong>{kept_i} EMU</strong> for '
+            f'yourself and allocated <strong>{sent_i} EMU</strong> to the '
+            f'other participant.'
+        )
+    else:
+        lines.append(
+            f'In that scenario the other participant kept '
+            f'<strong>{kept_i} EMU</strong> for themselves and allocated '
+            f'<strong>{sent_i} EMU</strong> to you.'
+        )
+    lines.append(f'Your Part 3 payoff: <strong>{payoff_i} EMU</strong>.')
+    return lines
+
+
 page_sequence = [
+    GroupingWaitPage,
     Introduction,
     Offer,
     offer_1,

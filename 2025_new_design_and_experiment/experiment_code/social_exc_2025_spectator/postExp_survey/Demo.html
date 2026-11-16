@@ -1,0 +1,33 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Some questions about you
+{% endblock %}
+
+{% block content %}
+<div class="content-card">
+
+<div style="margin-bottom: 20px;">
+    <label>{{ form.age.label }}</label><br>
+    {{ form.age }}
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label>{{ form.gender.label }}</label><br>
+    {{ form.gender }}
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label>{{ form.education.label }}</label><br>
+    {{ form.education }}
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label>{{ form.economics_count.label }}</label><br>
+    {{ form.economics_count }}
+</div>
+
+{{ next_button }}
+
+</div>
+{% endblock %}

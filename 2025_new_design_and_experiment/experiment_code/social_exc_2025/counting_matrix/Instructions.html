@@ -7,82 +7,57 @@ Part 2
 {{ block content }}
 <div class="content-card">
 
-<p><strong>T1 — no identity, random exclusion</strong></p>
 <p>Part 2 of the study now begins.</p>
 
 <p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
 
 <p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
 
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+{% if treatment == 't1' %}
+    {# T1 — no identity, random exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
 
-<p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
+    <p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
 
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<div style="margin-top: 40px;"></div>
+{% elif treatment == 't2' %}
+    {# T2 — no identity, spectator exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
 
-<p><strong>T2 — no identity, spectator exclusion</strong></p>
+    <p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who has no information about either of the two participants completing the task.</p>
 
-<p>Part 2 of the study now begins.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+{% elif treatment == 't3' %}
+    {# T3 — identity, no exclusion #}
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task.</p>
 
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
+{% elif treatment == 't4' %}
+    {# T4 — identity, random exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
 
-<p>Another participant will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who has no information about either of the two participants completing the task.</p>
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
 
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<div style="margin-top: 40px;"></div>
+{% elif treatment == 't5' %}
+    {# T5 — identity, spectator exclusion #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
 
-<p><strong>T3 — identity, no exclusion</strong></p>
+    <p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group. The only information available to this independent participant is the painting-group affiliation of each of the two participants.</p>
 
-<p>Part 2 of the study now begins.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
 
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
+{% else %}
+    {# Fallback for legacy sessions without a treatment key #}
+    <p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. Another participant will also complete the task; one of you will be assigned to each version.</p>
 
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
+    <p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
+{% endif %}
 
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T4 — identity, random exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
-
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made <strong>randomly</strong> by the computer.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-<div style="margin-top: 40px;"></div>
-
-<p><strong>T5 — identity, spectator exclusion</strong></p>
-
-<p>Part 2 of the study now begins.</p>
-
-<p>You will be asked to complete a task that involves moving a slider to a position within a specified numerical range.</p>
-
-<p>You will see a screen displaying five sliders. Each slider is initially positioned at 0 and can be moved up to 100. Moving a slider reveals its current value. Your task is to position each slider within the indicated range.</p>
-
-<p>The task has two versions: an <em>easy</em> version and a <em>hard</em> version. The two versions differ only in the size of the numerical range within which the slider must be positioned.</p>
-
-<p>Another participant, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group, will also complete the task. <strong>One of you will be assigned the easy task and the other the hard task</strong>. The assignment is made by an <strong>independent participant</strong>, who may or may not belong to your <span class="tag-kandinsky">Kandinsky</span> or <span class="tag-klee">Klee</span> group. The only information available to this independent participant is the painting-group affiliation of each of the two participants.</p>
-
-<p>You will receive additional EMU for completing the task. Both participants must complete their tasks in order to proceed to Part 3.</p>
-
-    {{ formfields }}
     {{ next_button }}
 
 </div>

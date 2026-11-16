@@ -320,6 +320,16 @@ input[type="range"]::-moz-range-thumb {
 }
 ul.errorlist { color: var(--red); list-style: none; padding-left: 0; }
 
+/* ── Click-slider inline status (correct / retry) ── */
+.slider-status {
+  margin-left: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.slider-status-ok  { color: var(--green); }
+.slider-status-bad { color: var(--red);   }
+
 /* ── Persistent participant badges ──
    Injected by the script in global_scripts. Shows the participant's painting
    group (once assigned in Part 1) and slider task difficulty (once completed

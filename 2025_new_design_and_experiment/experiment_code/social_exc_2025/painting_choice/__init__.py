@@ -36,6 +36,93 @@ def creating_session(subsession):
         # the start. Empty string is falsy and produces no badge.
         p.participant.vars.setdefault('painting_group', '')
         p.participant.vars.setdefault('task_difficulty', '')
+        p.participant.vars.setdefault('treatment', '')
+        p.participant.vars.setdefault('target_pair_type', '')
+
+
+# ---- Adaptive treatment assignment -------------------------------------
+# Prolific-safe design: participants arrive one at a time. For each arrival
+# we count how many participants in this subsession have already been
+# assigned each treatment and pick the one with the lowest count (ties
+# broken randomly). On a single big Prolific session, this keeps cell
+# sizes within +/- 1 of each other regardless of attrition, which a plain
+# `random.choice` cannot guarantee for realistic sample sizes.
+TREATMENTS = ('t1', 't2', 't3', 't4', 't5')
+
+
+def _count_treatments(subsession, exclude=None):
+    """Return {treatment: count} across already-assigned participants in
+    this subsession, excluding the current participant.
+    """
+    counts = {t: 0 for t in TREATMENTS}
+    for other in subsession.get_players():
+        if exclude is not None and other is exclude:
+            continue
+        t = other.participant.vars.get('treatment', '')
+        if t in counts:
+            counts[t] += 1
+    return counts
+
+
+def _choose_treatment(counts):
+    """Pick the treatment with the lowest count; break ties randomly."""
+    min_count = min(counts.values())
+    candidates = [t for t, n in counts.items() if n == min_count]
+    return random.choice(candidates)
+
+
+# ---- Adaptive target-pair-type assignment ------------------------------
+def _count_targets(subsession, exclude=None):
+    """Count existing (group, target) assignments across the subsession.
+
+    Returns a dict keyed by (K_KK, K_KD, D_KD, D_DD).  Participants who
+    have not yet left Part 1 have no target_pair_type set and are skipped.
+    `exclude` lets the calling participant exclude themselves from the
+    count (not strictly required since they haven't been assigned yet,
+    but defensive).
+    """
+    counts = {'K_KK': 0, 'K_KD': 0, 'D_KD': 0, 'D_DD': 0}
+    for other in subsession.get_players():
+        if exclude is not None and other is exclude:
+            continue
+        pv = other.participant.vars
+        g = pv.get('painting_group', '')
+        t = pv.get('target_pair_type', '')
+        if g == 'Klee' and t == 'KK':
+            counts['K_KK'] += 1
+        elif g == 'Klee' and t == 'KD':
+            counts['K_KD'] += 1
+        elif g == 'Kandinsky' and t == 'KD':
+            counts['D_KD'] += 1
+        elif g == 'Kandinsky' and t == 'DD':
+            counts['D_DD'] += 1
+    return counts
+
+
+def _choose_target_pair(group, counts):
+    """Return 'KK', 'KD', or 'DD' for a participant of the given group.
+
+    Rules:
+      (a) Cross-group KD balance.  If this group's KD count already exceeds
+          the other group's KD count, prefer the same-group pair type to
+          avoid piling more participants onto the already-oversubscribed
+          side.
+      (b) Within-group 2:1 ratio.  Otherwise maintain a 2:1 ratio of
+          same-group to mixed-group target assignments within each group,
+          which (with ~50/50 K/D) produces 1/3 KK, 1/3 KD, 1/3 DD pairs.
+    """
+    if group == 'Klee':
+        if counts['K_KD'] > counts['D_KD']:
+            return 'KK'
+        if counts['K_KK'] <= 2 * counts['K_KD']:
+            return 'KK'
+        return 'KD'
+    else:  # Kandinsky
+        if counts['D_KD'] > counts['K_KD']:
+            return 'DD'
+        if counts['D_DD'] <= 2 * counts['D_KD']:
+            return 'DD'
+        return 'KD'
 
 
 class Group(BaseGroup):
@@ -52,13 +139,25 @@ class Player(BasePlayer):
     # Populated in creating_session().
     klee_letter_map = models.StringField()
     # Stores semicolon-separated list of selected reasons (multi-select, rendered manually in template)
-    explanation = models.StringField(blank=True, label="Before continuing to Part 2, please briefly indicate the reasons behind your painting choices.")
+    explanation = models.StringField(blank=True, label="Before you continue to Part 2, can you briefly describe the reason behind your choice of the paintings?")
     explanation_other_text = models.StringField(blank=True, label="Please specify")
     consent = models.StringField(
         choices=[['accept', 'Accept and proceed'], ['decline', 'Do not proceed']],
         label='By selecting the "Accept and proceed" option, you indicate that you are 18 years of age or older, that you understand the above information and that you voluntarily agree to participate in this study.',
         widget=widgets.RadioSelect
     )
+    # Stored on the Player so the full-study CSV export reads the group and
+    # the preference-strictness directly, and so counting_matrix can match
+    # this participant to spectator decisions of comparable strictness.
+    painting_group = models.StringField(blank=True)
+    painting_group_strictness = models.IntegerField(blank=True)
+    # The pair-type this participant was assigned to pursue in the dictator
+    # game ('KK', 'KD', or 'DD'). Mirrored from participant.vars so the CSV
+    # export has it directly.
+    target_pair_type = models.StringField(blank=True)
+    # The treatment this participant was randomised into at the end of Part 1
+    # (t1-t5). Mirrored from participant.vars so the CSV export can read it.
+    treatment = models.StringField(blank=True)
 
     def count_klee_choices(self):
         # For each pair, the Klee painting corresponds to the letter stored at
@@ -109,12 +208,39 @@ class PaintingChoice(Page):
 
     @staticmethod
     def before_next_page(player, timeout_happened):
-        # Assign painting group based on majority preference, before Transition page is shown
+        # Assign painting group based on majority preference, before the
+        # Transition page is shown.
         num_klee = player.count_klee_choices()
-        if num_klee >= 3:
-            player.participant.vars['painting_group'] = 'Klee'
-        else:
-            player.participant.vars['painting_group'] = 'Kandinsky'
+        group = 'Klee' if num_klee >= 3 else 'Kandinsky'
+        player.participant.vars['painting_group'] = group
+        player.painting_group = group
+        # Strictness of the participant's identification: 3 (weak), 4
+        # (moderate), or 5 (unanimous). Used by counting_matrix to match
+        # this participant to spectator decisions of comparable strictness.
+        strictness = num_klee if group == 'Klee' else (C.NUM_PAIRS - num_klee)
+        player.painting_group_strictness = strictness
+        player.participant.vars['painting_group_strictness'] = strictness
+        # End-of-Part-1 treatment assignment.  Normally adaptive across the
+        # five treatments (least-populated cell wins, ties broken randomly)
+        # so cell sizes stay balanced in a Prolific setup. The debug session
+        # configs in settings.py set `force_treatment` to pin a specific
+        # treatment for screenshot runs.
+        if not player.participant.vars.get('treatment'):
+            forced = player.subsession.session.config.get('force_treatment', '')
+            if forced:
+                player.participant.vars['treatment'] = forced
+            else:
+                treatment_counts = _count_treatments(
+                    player.subsession, exclude=player,
+                )
+                player.participant.vars['treatment'] = \
+                    _choose_treatment(treatment_counts)
+        # Pair-type (KK/KD/DD) is no longer pre-assigned here. Pairs form
+        # at the start of Part 2 using an opportunistic + target-aware rule
+        # over the actually-waiting pool; the realised pair-type is stamped
+        # on each Player at pair-formation time by the counting_matrix
+        # PairingWaitPage. See counting_matrix/__init__.py for details.
+        player.treatment = player.participant.vars['treatment']
 
 class Transition(Page):
     @staticmethod

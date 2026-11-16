@@ -1,0 +1,63 @@
+{% extends "global/Page.html" %}
+
+{% block title %}
+    Decision recorded
+{% endblock %}
+
+{% block content %}
+<div class="content-card">
+
+<p>Your assignment decision has been recorded. The table below summarises it.</p>
+
+<table class="likert-table" style="margin-bottom: 20px;">
+    <thead>
+        <tr>
+            <th style="text-align:left;">Participant</th>
+            <th>Painting group</th>
+            <th>Assigned task</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align:left;">Participant A</td>
+            <td>
+                {% if participant_A_group %}
+                    <span class="{% if participant_A_group == 'Klee' %}tag-klee{% else %}tag-kandinsky{% endif %}">{{ participant_A_group }}</span>
+                {% else %}
+                    &mdash;
+                {% endif %}
+            </td>
+            <td>
+                {% if decision_recipient == 'A' %}
+                    <strong>Easy</strong>
+                {% else %}
+                    Hard
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:left;">Participant B</td>
+            <td>
+                {% if participant_B_group %}
+                    <span class="{% if participant_B_group == 'Klee' %}tag-klee{% else %}tag-kandinsky{% endif %}">{{ participant_B_group }}</span>
+                {% else %}
+                    &mdash;
+                {% endif %}
+            </td>
+            <td>
+                {% if decision_recipient == 'B' %}
+                    <strong>Easy</strong>
+                {% else %}
+                    Hard
+                {% endif %}
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p>You will now be asked to complete a short survey.</p>
+
+{{ next_button }}
+
+</div>
+{% endblock %}

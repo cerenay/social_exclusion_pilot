@@ -103,6 +103,69 @@ def _strip_for_loops(html: str) -> str:
     return html
 
 
+def _resolve_treatment_if(html: str, treatment: str) -> str:
+    """Resolve `{% if treatment == 'tX' %} ... {% elif ... %} ... {% else %} ...
+    {% endif %}` blocks by keeping only the branch that matches `treatment`.
+
+    Called before `_strip_conditionals` so that non-treatment if blocks are
+    still collapsed to show-all behaviour (used by other dynamic content).
+    If `treatment` is None, this is a no-op.
+    """
+    if not treatment:
+        return html
+
+    if_re  = re.compile(r"\{%\s*if\s+treatment\s*==\s*['\"](\w+)['\"]\s*%\}")
+    end_re = re.compile(r"\{%\s*endif\s*%\}")
+
+    result = []
+    pos = 0
+    while True:
+        m = if_re.search(html, pos)
+        if not m:
+            result.append(html[pos:])
+            break
+        result.append(html[pos:m.start()])
+
+        # Find matching endif (does not handle nested treatment-ifs; fine for now)
+        em = end_re.search(html, m.end())
+        if not em:
+            result.append(html[m.start():])
+            break
+        block_inner = html[m.end():em.start()]
+        block_end   = em.end()
+
+        # Split the block_inner into branches
+        branches = [(m.group(1), [])]
+        parts = re.split(
+            r"\{%\s*(elif\s+treatment\s*==\s*['\"](\w+)['\"]|else)\s*%\}",
+            block_inner,
+        )
+        # parts shape: [first_body, 'elif ...' or 'else', captured treatment or None,
+        #               next_body, 'elif ...' or 'else', captured treatment or None, ...]
+        branches = [(m.group(1), parts[0])]
+        i = 1
+        while i < len(parts):
+            marker = parts[i]
+            branch_treat = parts[i + 1]  # None for else
+            body = parts[i + 2] if i + 2 < len(parts) else ''
+            branches.append((branch_treat, body))
+            i += 3
+
+        matched = None
+        else_body = None
+        for treat, body in branches:
+            if treat is None:
+                else_body = body
+            elif treat == treatment:
+                matched = body
+                break
+        chosen = matched if matched is not None else (else_body or '')
+        result.append(chosen)
+        pos = block_end
+
+    return ''.join(result)
+
+
 def _strip_conditionals(html: str) -> str:
     """Remove if/elif/else/endif block tags; keep all branch content."""
     for pat in [
@@ -181,8 +244,13 @@ def _remove_remaining_tags(html: str) -> str:
     return re.sub(r'\{%[^%]*%\}', '', html)
 
 
-def parse_template(filepath: str):
-    """Read an oTree template and return (title: str, body_html: str)."""
+def parse_template(filepath: str, treatment: str = None):
+    """Read an oTree template and return (title: str, body_html: str).
+
+    If `treatment` is provided (one of 't1'..'t5'), `{% if treatment == 'tX' %}`
+    branches are resolved so only the matching branch is kept. If None, the
+    legacy behaviour of showing all branches is preserved.
+    """
     with open(filepath, encoding="utf-8") as f:
         src = f.read()
 
@@ -190,6 +258,7 @@ def parse_template(filepath: str):
     body  = _get_block(src, "content") or src
 
     # Apply transformations in order
+    body = _resolve_treatment_if(body, treatment)
     body = _strip_for_loops(body)
     body = _strip_conditionals(body)
     body = _replace_known_tags(body)
@@ -222,6 +291,25 @@ def build_divider(app_name: str) -> str:
   <hr><span>{app_name}</span><hr>
 </div>
 """
+
+
+def build_treatment_header(treatment: str, description: str) -> str:
+    """Big banner between treatment sections."""
+    return f"""
+<div class="treatment-banner">
+  <div class="treatment-banner-code">TREATMENT {treatment.upper()}</div>
+  <div class="treatment-banner-desc">{description}</div>
+</div>
+"""
+
+
+TREATMENT_INFO = [
+    ('t1', 'no identity, random exclusion'),
+    ('t2', 'no identity, spectator exclusion'),
+    ('t3', 'identity, no exclusion'),
+    ('t4', 'identity, random exclusion'),
+    ('t5', 'identity, spectator exclusion'),
+]
 
 
 PREVIEW_EXTRA_CSS = """
@@ -335,6 +423,30 @@ body {
   color: var(--text-muted);
   padding-bottom: 40px;
 }
+
+/* ── Treatment separator banners ── */
+.treatment-banner {
+  max-width: 760px;
+  margin: 90px auto 24px;
+  padding: 24px 32px;
+  background: #4F46E5;
+  color: #fff;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(79,70,229,0.25);
+}
+.treatment-banner:first-of-type { margin-top: 0; }
+.treatment-banner-code {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.treatment-banner-desc {
+  font-size: 0.9rem;
+  margin-top: 4px;
+  opacity: 0.92;
+  font-weight: 500;
+}
 """
 
 
@@ -378,24 +490,28 @@ def main():
     css = extract_css(PAGE_HTML)
     print("  ✓ CSS extracted.\n")
 
-    # 2. Parse each template
+    # 2. For each treatment, render every screen with that treatment's
+    #    branches resolved. Stack the five treatment sections in one HTML.
     sections = []
-    current_app = None
+    for treatment, description in TREATMENT_INFO:
+        print(f"\n── Rendering treatment {treatment.upper()} ─ {description} ──")
+        sections.append(build_treatment_header(treatment, description))
 
-    for app, label, rel_path in SCREENS:
-        filepath = os.path.join(EXPERIMENT_DIR, rel_path)
+        current_app = None
+        for app, label, rel_path in SCREENS:
+            filepath = os.path.join(EXPERIMENT_DIR, rel_path)
 
-        if app != current_app:
-            sections.append(build_divider(app))
-            current_app = app
+            if app != current_app:
+                sections.append(build_divider(f"{app}  (treatment {treatment.upper()})"))
+                current_app = app
 
-        if not os.path.exists(filepath):
-            print(f"  ⚠  File not found, skipping: {rel_path}")
-            continue
+            if not os.path.exists(filepath):
+                print(f"  ⚠  File not found, skipping: {rel_path}")
+                continue
 
-        title, body = parse_template(filepath)
-        sections.append(build_screen(label, title, body))
-        print(f"  ✓  {rel_path}")
+            title, body = parse_template(filepath, treatment=treatment)
+            sections.append(build_screen(label, title, body))
+            print(f"  ✓  {rel_path}")
 
     # 3. Write output
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -404,7 +520,8 @@ def main():
         f.write(html)
 
     print(f"\nPreview saved to:\n  {OUTPUT_FILE}")
-    print("\nDone! Open experiment_preview.html in your browser.")
+    print("Open experiment_preview.html in your browser; each of the five")
+    print("treatments is a separate section with the correct Instructions block.")
 
 
 if __name__ == "__main__":
