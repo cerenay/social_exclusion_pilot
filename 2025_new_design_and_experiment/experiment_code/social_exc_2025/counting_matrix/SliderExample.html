@@ -9,9 +9,9 @@ Slider Task Practice Round
 <div class="content-card">
 
 <p>This is a practice round, intended to familiarise you with the slider before the actual task.</p>
-<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again. All five sliders must be positioned correctly before the task can be submitted.</p>
+<p>Click on the track to place the marker at that point. In this practice round the marker can be repositioned as many times as you wish. In the actual task, each slider locks as soon as the marker lands within its valid range; if the placement falls outside the range, the slider stays unlocked and can be clicked again.</p>
 
-<p>Below are the two versions of the slider you may see in the actual task. The <strong>easy</strong> version has a wide valid range; the <strong>hard</strong> version has a much narrower valid range. Place the marker inside the valid range for each.</p>
+<p>Below are the two versions of the slider you may see in the actual task. The <strong>easy</strong> version has a wide valid range and a numeric aiding scale on the track; the <strong>hard</strong> version has a much narrower valid range and no reference marks. Place the marker inside the valid range for each.</p>
 
 <form method="post" id="sliderForm">
 
@@ -26,10 +26,13 @@ Slider Task Practice Round
                  data-max="100"
                  data-valid-min="40"
                  data-valid-max="60"
+                 data-ticks="0,25,50,75,100"
+                 data-show-labels="true"
                  data-locking="false">
                 <div class="click-slider-track"></div>
             </div>
             <span class="click-slider-readout" id="readout_slider_exp1">&mdash;</span>
+            <span class="slider-status" id="status_slider_exp1"></span>
         </div>
 
         <input type="hidden" name="slider_exp1" id="hidden_slider_exp1">
@@ -46,16 +49,19 @@ Slider Task Practice Round
                  data-max="100"
                  data-valid-min="45"
                  data-valid-max="50"
+                 data-ticks=""
+                 data-show-labels="false"
                  data-locking="false">
                 <div class="click-slider-track"></div>
             </div>
             <span class="click-slider-readout" id="readout_slider_exp2">&mdash;</span>
+            <span class="slider-status" id="status_slider_exp2"></span>
         </div>
 
         <input type="hidden" name="slider_exp2" id="hidden_slider_exp2">
     </div>
 
-  <p>Recall that the two versions of the task (easy and hard) differ only in the size of the numerical range within which the marker must be positioned.</p>
+  <p>Recall that the two versions of the task (easy and hard) differ in the size of the numerical range within which the slider must be positioned, an aiding scale for the numbers and the number of correct answers needed to complete the task.</p>
 
 <button class="btn btn-primary" type="submit">Next</button>
 </form>
@@ -64,18 +70,41 @@ Slider Task Practice Round
 
 <script>
 (function () {
-    // Practice sliders show no tick marks or reference numbers on either
-    // version. Only the valid-range label above the slider and the running
-    // readout to the right indicate placement.
+    function buildTicks(track, tickStr, showLabels) {
+        if (!tickStr) return;
+        tickStr.split(',').forEach(function (t) {
+            var pos = parseFloat(t);
+            if (isNaN(pos)) return;
+            var tick = document.createElement('div');
+            tick.className = 'click-slider-tick';
+            tick.style.left = pos + '%';
+            track.appendChild(tick);
+            if (showLabels) {
+                var label = document.createElement('div');
+                label.className = 'click-slider-tick-label';
+                label.style.left = pos + '%';
+                label.textContent = Math.round(pos);
+                track.parentNode.appendChild(label);
+            }
+        });
+    }
+
     function initClickSlider(container) {
         const track    = container.querySelector('.click-slider-track');
         const min      = parseInt(container.dataset.min, 10);
         const max      = parseInt(container.dataset.max, 10);
+        const validMin = parseInt(container.dataset.validMin, 10);
+        const validMax = parseInt(container.dataset.validMax, 10);
         const targetId = container.dataset.target;
         const locking  = container.dataset.locking === 'true';
+        const ticks    = container.dataset.ticks || '';
+        const showLabels = container.dataset.showLabels === 'true';
         const readout  = document.getElementById('readout_' + targetId);
         const hidden   = document.getElementById('hidden_'  + targetId);
+        const status   = document.getElementById('status_'  + targetId);
         let locked = false;
+
+        buildTicks(track, ticks, showLabels);
 
         track.addEventListener('click', function (e) {
             if (locked) return;
@@ -96,7 +125,19 @@ Slider Task Practice Round
             readout.textContent = value;
             hidden.value = value;
 
-            if (locking) {
+            // Right/wrong feedback (per Armando's comment).
+            var isCorrect = (value >= validMin && value <= validMax);
+            if (status) {
+                if (isCorrect) {
+                    status.textContent = '✓ correct';
+                    status.className = 'slider-status slider-status-ok';
+                } else {
+                    status.textContent = '✗ outside the valid range';
+                    status.className = 'slider-status slider-status-bad';
+                }
+            }
+
+            if (locking && isCorrect) {
                 locked = true;
                 track.classList.add('locked');
             }

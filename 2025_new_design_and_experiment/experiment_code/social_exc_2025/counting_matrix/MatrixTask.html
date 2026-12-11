@@ -135,20 +135,26 @@
     }
 
     function refreshNext() {
-        // Enable the Next button only when (a) every slider has been clicked
-        // at least once (baseline effort) and (b) the number of correct
-        // placements has reached the difficulty-specific pass threshold.
+        // Enable the Next button based on difficulty.
+        //   Hard mode (PASS_THRESHOLD == TOTAL_SLIDERS): every slider must
+        //   be clicked at least once AND all 5 must be within range.
+        //   Easy mode (PASS_THRESHOLD < TOTAL_SLIDERS): Next activates
+        //   as soon as PASS_THRESHOLD sliders are within range — the two
+        //   remaining sliders do NOT need to be clicked. (Coauthor review
+        //   Nov 2026: reinforces the easy/hard effort differential.)
+        const correctCount = document.querySelectorAll('.click-slider-track.locked').length;
+        const isHardMode   = (PASS_THRESHOLD >= TOTAL_SLIDERS);
+
         let clickedCount = 0;
         document.querySelectorAll('input[type="hidden"][id^="hidden_slider"]')
             .forEach(function (inp) {
                 if (inp.value !== '' && inp.value !== null) clickedCount += 1;
             });
-        const correctCount = document.querySelectorAll('.click-slider-track.locked').length;
 
         const btn  = document.getElementById('nextBtn');
         const hint = document.getElementById('nextHint');
 
-        if (clickedCount < TOTAL_SLIDERS) {
+        if (isHardMode && clickedCount < TOTAL_SLIDERS) {
             btn.disabled = true;
             hint.textContent = 'Please click each of the ' + TOTAL_SLIDERS +
                 ' sliders at least once (' + clickedCount + '/' + TOTAL_SLIDERS + ' clicked).';

@@ -6,12 +6,29 @@
 
 
 {% block content %}
+<style>
+    /* Zebra striping on the strategy-method rows so the visually very
+       similar questions are easy to tell apart at a glance.  Odd rows
+       pick up a very soft tint of the page accent (indigo), even rows
+       stay transparent.  Bold own/other and easy/difficult in the
+       question labels still carries the content distinction.
+    */
+    .q-block {
+        padding: 14px 16px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+    .q-block > label { display: block; margin-bottom: 8px; }
+    .q-block.q-odd { background: rgba(99, 102, 241, 0.05); }
+    .q-block.q-even { background: transparent; }
+</style>
+
 <div class="content-card">
 <p>The following questions concern the allocation task completed in Part 3 of this study. Please respond to each question.</p>
 
 <!-- Question 12 -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_12.label }}</label><br>
+<div class="q-block q-odd">
+    <label>{{ form.question_12.label|safe }}</label>
     {{ form.question_12 }}
     <div id="q12_other_box" style="display:none; margin-top:6px;">
         <input type="text" name="question_12_other" id="question_12_other"
@@ -19,15 +36,16 @@
     </div>
 </div>
 
+{% if show_group_qs %}
 <!-- Question 13 -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_13.label }}</label><br>
+<div class="q-block q-even">
+    <label>{{ form.question_13.label|safe }}</label>
     {{ form.question_13 }}
 </div>
 
 <!-- Question 14a -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_14a.label }}</label><br>
+<div class="q-block q-odd">
+    <label>{{ form.question_14a.label|safe }}</label>
     {{ form.question_14a }}
     <div id="q14a_other_box" style="display:none; margin-top:6px;">
         <input type="text" name="question_14a_other" id="question_14a_other"
@@ -36,24 +54,26 @@
 </div>
 
 <!-- Question 14b -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_14b.label }}</label><br>
+<div class="q-block q-even">
+    <label>{{ form.question_14b.label|safe }}</label>
     {{ form.question_14b }}
     <div id="q14b_other_box" style="display:none; margin-top:6px;">
         <input type="text" name="question_14b_other" id="question_14b_other"
                placeholder="Please specify..." style="width:350px; padding:4px 8px;">
     </div>
 </div>
+{% endif %}
 
+{% if show_task_qs %}
 <!-- Question 15 -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_15.label }}</label><br>
+<div class="q-block q-odd">
+    <label>{{ form.question_15.label|safe }}</label>
     {{ form.question_15 }}
 </div>
 
 <!-- Question 16a -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_16a.label }}</label><br>
+<div class="q-block q-even">
+    <label>{{ form.question_16a.label|safe }}</label>
     {{ form.question_16a }}
     <div id="q16a_other_box" style="display:none; margin-top:6px;">
         <input type="text" name="question_16a_other" id="question_16a_other"
@@ -62,14 +82,15 @@
 </div>
 
 <!-- Question 16b -->
-<div style="margin-bottom: 20px;">
-    <label>{{ form.question_16b.label }}</label><br>
+<div class="q-block q-odd">
+    <label>{{ form.question_16b.label|safe }}</label>
     {{ form.question_16b }}
     <div id="q16b_other_box" style="display:none; margin-top:6px;">
         <input type="text" name="question_16b_other" id="question_16b_other"
                placeholder="Please specify..." style="width:350px; padding:4px 8px;">
     </div>
 </div>
+{% endif %}
 
 {{ next_button }}
 

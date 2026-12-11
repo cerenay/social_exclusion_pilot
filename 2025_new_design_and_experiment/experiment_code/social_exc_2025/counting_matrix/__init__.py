@@ -65,10 +65,14 @@ def _load_spectator_decisions():
 def _match_t2(decisions):
     """Return (task_difficulty, spectator_code, spectator_group, scenario) for a T2 stakeholder.
 
-    The spectator decided 'A' or 'B' with no information. We randomly assign
-    this stakeholder to be 'A' or 'B' and then follow the spectator's call.
+    The no-identity spectator decided between anonymous participants A and
+    B with no information. We randomly assign this stakeholder to be A or
+    B and then follow the spectator's call.
     """
-    pool = [d for d in decisions if d['spectator_treatment'] == 't2']
+    # Accept both the new 'no_identity' label and the legacy 't2' label
+    # so historical CSV exports still work.
+    pool = [d for d in decisions
+            if d['spectator_treatment'] in ('no_identity', 't2')]
     if not pool:
         return random.choice(['easy', 'hard']), '', '', 'random_fallback'
     d = random.choice(pool)
@@ -77,37 +81,32 @@ def _match_t2(decisions):
     return ('easy' if gets_easy else 'hard',
             d['spectator_code'],
             d.get('spectator_group', ''),
-            't2')
+            'no_identity')
 
 
 def _match_t5(decisions, own_group):
     """Return (task_difficulty, spectator_code, spectator_group, scenario) for a T5 stakeholder.
 
-    We hypothesise the stakeholder's unseen counterpart's group at random and
-    use the spectator decision matching the resulting pair type.
+    Nov 2026 redesign: stakeholder pairs are always mixed (KD), so there
+    is a single identity-condition spectator pool to sample from. The
+    spectator's decision names whichever painting group receives the easy
+    task; the stakeholder gets easy if their own group matches, else hard.
     """
-    other_group = random.choice(['Klee', 'Kandinsky'])
-    if own_group == 'Klee' and other_group == 'Klee':
-        scenario = 't5_kk'
-    elif own_group == 'Kandinsky' and other_group == 'Kandinsky':
-        scenario = 't5_dd'
-    else:
-        scenario = 't5_kd'
-
-    pool = [d for d in decisions if d['spectator_treatment'] == scenario]
+    pool = [d for d in decisions
+            if d['spectator_treatment'] in ('identity', 't5_kd')]
     if not pool:
         return random.choice(['easy', 'hard']), '', '', 'random_fallback'
     d = random.choice(pool)
-
-    if scenario == 't5_kd':
-        gets_easy = (d['easy_assigned_to_group'] == own_group)
+    easy_group = d.get('easy_assigned_to_group', '')
+    if easy_group:
+        gets_easy = (easy_group == own_group)
     else:
-        stake_is = random.choice(['A', 'B'])
-        gets_easy = (d['decision_recipient'] == stake_is)
+        # Legacy CSV or odd data: fall back to coin flip.
+        gets_easy = random.choice([True, False])
     return ('easy' if gets_easy else 'hard',
             d['spectator_code'],
             d.get('spectator_group', ''),
-            scenario)
+            'identity')
 
 
 def _count_task_difficulty_in_treatment(subsession, treatment, exclude=None):
@@ -599,8 +598,8 @@ class MatrixTask(Page):
         #                    for the participant to advance
         #   tick_positions : locations (0-100 scale) at which to render tick
         #                    marks on the track. Easy shows five labelled
-        #                    reference ticks; hard shows a single unlabelled
-        #                    tick at the midpoint.
+        #                    reference ticks; hard shows no reference marks
+        #                    at all (per Nov 2026 coauthor review).
         #   show_labels    : whether to render numeric labels under each tick.
         if difficulty == 'easy':
             pass_threshold = 3
@@ -608,7 +607,7 @@ class MatrixTask(Page):
             show_labels    = True
         else:
             pass_threshold = 5
-            tick_positions = [50]
+            tick_positions = []
             show_labels    = False
         # Pre-render the tick positions as a comma-joined string so the
         # template can drop it straight into a JavaScript array literal
@@ -707,6 +706,7 @@ class Results(Page):
             total_attempts = player.total_attempts,
             difficulty     = player.task_difficulty,
             task_duration  = player.task_duration,
+            treatment      = player.field_maybe_none('treatment') or '',
         )
 
 

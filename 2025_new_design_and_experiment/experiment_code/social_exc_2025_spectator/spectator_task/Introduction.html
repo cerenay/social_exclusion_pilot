@@ -9,9 +9,15 @@
 
 <p>In this part of the study, you are an <strong>independent participant</strong>. You will not perform the slider task yourself; instead, you will decide which of two other participants is assigned to the easy version of the task and which is assigned to the hard version.</p>
 
-<p>The two versions of the task differ only in the size of the numerical range within which the slider must be positioned. The easy version is substantially less demanding than the hard version. Both participants will subsequently complete whichever version you assign to them.</p>
+<p>The two versions of the task differ in the size of the numerical range within which the slider must be positioned, an aiding scale for the numbers, and the number of correct answers needed to complete the task. The easy version is substantially less demanding than the hard version. Both participants will subsequently complete whichever version you assign to them.</p>
 
-<p>You will be asked to make <strong>one</strong> assignment decision. The specific information available to you about the two participants depends on your assigned condition, which has been randomly determined.</p>
+<p>You will be asked to make <strong>one</strong> assignment decision.
+{% if is_identity %}
+You will see the painting group each of the two participants belongs to before you decide.
+{% else %}
+You will see no information about either of the two participants beyond that they are both taking part in the study.
+{% endif %}
+</p>
 
 <p>Your decision affects the two other participants' task experience in the main study, but it does not affect your own earnings. You will receive a fixed payment for completing this study.</p>
 

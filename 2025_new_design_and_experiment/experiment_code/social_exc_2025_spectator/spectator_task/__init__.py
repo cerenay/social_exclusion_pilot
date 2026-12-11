@@ -5,14 +5,26 @@ import itertools
 
 doc = """
 Spectator decision app.
-Each spectator is randomised to one of four between-subjects conditions and
-makes a single task-assignment decision:
-  * t2    : no identity.  Decide between two anonymous participants.
-  * t5_kk : identity.     Decide between two Klee participants.
-  * t5_kd : identity.     Decide between a Klee and a Kandinsky participant.
-  * t5_dd : identity.     Decide between two Kandinsky participants.
-In every condition the spectator picks which participant receives the easy
-version of the slider task; the other receives the hard version.
+
+Since the stakeholder study (Nov 2026 redesign) only ever forms mixed
+Klee + Kandinsky (KD) pairs, the spectator study collapses to two
+between-subjects conditions:
+
+  * no_identity (feeds stakeholder-T2): the spectator decides between
+    two anonymous stakeholders (labelled "A" and "B").  No painting-group
+    identity is created or revealed to the spectator.  This condition
+    runs in a session config that EXCLUDES painting_choice from the app
+    sequence.
+
+  * identity (feeds stakeholder-T5): the spectator goes through the
+    painting-choice task themselves (so they are themselves in a
+    Klee / Kandinsky group, same manipulation as the stakeholders),
+    and decides between a Klee and a Kandinsky stakeholder with the
+    group labels revealed.
+
+In both conditions the spectator picks which of the two participants
+receives the easy version of the slider task; the other receives the
+hard version.
 """
 
 
@@ -20,7 +32,7 @@ class C(BaseConstants):
     NAME_IN_URL = 'spectator_task'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
-    TREATMENTS = ['t2', 't5_kk', 't5_kd', 't5_dd']
+    TREATMENTS = ['no_identity', 'identity']
 
 
 class Subsession(BaseSubsession):
@@ -28,30 +40,33 @@ class Subsession(BaseSubsession):
 
 
 def creating_session(subsession):
-    """Randomise spectators across the four conditions in equal proportions
-    using a cycling iterator seeded by random player order."""
+    """Set the spectator's between-subjects condition from session config.
+
+    Session configs now dedicate one session per condition (set via
+    `force_treatment` in settings.py) so we honour that directly; the
+    legacy mixed-condition randomisation path is retained as a fallback.
+    """
+    forced = subsession.session.config.get('force_treatment', '')
     cycle = itertools.cycle(C.TREATMENTS)
-    # Shuffle player order so the cycle doesn't correlate with id_in_subsession
     players = list(subsession.get_players())
     random.shuffle(players)
     for p in players:
-        p.spectator_treatment = next(cycle)
-        # Pre-randomise the group label shown as "A" for the mixed-group case
-        # so the spectator cannot infer "A is always Klee".
-        if p.spectator_treatment == 't5_kd':
+        if forced in C.TREATMENTS:
+            p.spectator_treatment = forced
+        else:
+            p.spectator_treatment = next(cycle)
+
+        # Pre-randomise which side "A" sits on for the identity condition
+        # so the spectator can't infer "A is always Klee". No-identity
+        # spectators get blank labels.
+        if p.spectator_treatment == 'identity':
             if random.random() < 0.5:
                 p.participant_A_group = 'Klee'
                 p.participant_B_group = 'Kandinsky'
             else:
                 p.participant_A_group = 'Kandinsky'
                 p.participant_B_group = 'Klee'
-        elif p.spectator_treatment == 't5_kk':
-            p.participant_A_group = 'Klee'
-            p.participant_B_group = 'Klee'
-        elif p.spectator_treatment == 't5_dd':
-            p.participant_A_group = 'Kandinsky'
-            p.participant_B_group = 'Kandinsky'
-        else:  # t2
+        else:  # no_identity
             p.participant_A_group = ''
             p.participant_B_group = ''
 
@@ -61,21 +76,21 @@ class Group(BaseGroup):
 
 
 class Player(BasePlayer):
-    # Randomised at session creation.  One of C.TREATMENTS.
+    # One of C.TREATMENTS. Set in creating_session() from session config.
     spectator_treatment = models.StringField()
     # Group labels shown next to Participant A and Participant B, decided at
-    # session creation.  Empty strings in the t2 condition (no information).
+    # session creation. Empty strings in the no-identity condition.
     participant_A_group = models.StringField(blank=True)
     participant_B_group = models.StringField(blank=True)
-    # The spectator's decision.  Which of the two participants receives the
-    # EASY slider task; the other receives the HARD task.
+    # The spectator's decision: which participant receives the EASY task.
+    # The other receives the HARD task.
     decision_recipient = models.StringField(
         choices=[['A', 'Participant A'], ['B', 'Participant B']],
         widget=widgets.RadioSelect,
         label="Which participant should receive the easy version of the slider task?",
     )
-    # Convenience field computed in before_next_page for t5_kd analysis:
-    # 'Klee', 'Kandinsky', or '' (for t2).
+    # Convenience column for the identity-condition analysis: 'Klee',
+    # 'Kandinsky', or '' (no-identity).
     easy_assigned_to_group = models.StringField(blank=True)
 
 
@@ -85,7 +100,10 @@ class Introduction(Page):
     @staticmethod
     def vars_for_template(player: Player):
         return dict(
-            own_group = player.participant.vars.get('painting_group', ''),
+            treatment  = player.spectator_treatment,
+            own_group  = player.participant.vars.get('painting_group', ''),
+            is_identity    = player.spectator_treatment == 'identity',
+            is_no_identity = player.spectator_treatment == 'no_identity',
         )
 
 
@@ -97,10 +115,8 @@ class SpectatorDecision(Page):
     def vars_for_template(player: Player):
         return dict(
             treatment           = player.spectator_treatment,
-            is_t2               = player.spectator_treatment == 't2',
-            is_t5_kk            = player.spectator_treatment == 't5_kk',
-            is_t5_kd            = player.spectator_treatment == 't5_kd',
-            is_t5_dd            = player.spectator_treatment == 't5_dd',
+            is_identity         = player.spectator_treatment == 'identity',
+            is_no_identity      = player.spectator_treatment == 'no_identity',
             participant_A_group = player.participant_A_group,
             participant_B_group = player.participant_B_group,
             own_group           = player.participant.vars.get('painting_group', ''),
@@ -108,9 +124,10 @@ class SpectatorDecision(Page):
 
     @staticmethod
     def before_next_page(player: Player, timeout_happened):
-        # Record which group ended up with the easy task.  For t2 (no info)
-        # we leave this empty since neither participant has a group label.
-        if player.spectator_treatment == 't2':
+        # Record which group ended up with the easy task. For the
+        # no-identity condition this stays blank since neither participant
+        # has a group label.
+        if player.spectator_treatment == 'no_identity':
             player.easy_assigned_to_group = ''
         else:
             if player.decision_recipient == 'A':
@@ -123,11 +140,13 @@ class DecisionConfirmed(Page):
     @staticmethod
     def vars_for_template(player: Player):
         return dict(
-            treatment             = player.spectator_treatment,
-            decision_recipient    = player.decision_recipient,
+            treatment              = player.spectator_treatment,
+            is_identity            = player.spectator_treatment == 'identity',
+            is_no_identity         = player.spectator_treatment == 'no_identity',
+            decision_recipient     = player.decision_recipient,
             easy_assigned_to_group = player.easy_assigned_to_group,
-            participant_A_group   = player.participant_A_group,
-            participant_B_group   = player.participant_B_group,
+            participant_A_group    = player.participant_A_group,
+            participant_B_group    = player.participant_B_group,
         )
 
 

@@ -3,12 +3,13 @@ from os import environ
 
 _MAIN_APP_SEQUENCE = ['painting_choice', 'counting_matrix', 'dictator', 'postExp_survey']
 
-# Per-treatment pair-type targets used by counting_matrix.PairingWaitPage.
-# Pairs form only when at least one target is still unfilled for their
-# treatment. Raise these for the real launch (e.g. 5/5/5), lower them for
-# quick tests (1/1/1 is enough to walk two people through end-to-end).
-_DEFAULT_PAIR_TARGETS = {'KK': 5, 'KD': 5, 'DD': 5}
-_DEBUG_PAIR_TARGETS   = {'KK': 1, 'KD': 1, 'DD': 1}
+# Per-treatment pair target.  Pairs are always mixed-group (one Klee +
+# one Kandinsky — i.e. KD), per Nov 2026 coauthor decision; KK and DD
+# are left at 0 so the opportunistic matcher never attempts them.
+# Raise the KD number for the real launch (e.g. 15 KD pairs per
+# treatment = 30 participants), lower for quick tests.
+_DEFAULT_PAIR_TARGETS = {'KK': 0, 'KD': 15, 'DD': 0}
+_DEBUG_PAIR_TARGETS   = {'KK': 0, 'KD': 1,  'DD': 0}
 
 SESSION_CONFIGS = [
     # ---- Main stakeholder study ----

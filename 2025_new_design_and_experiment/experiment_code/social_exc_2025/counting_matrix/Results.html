@@ -38,7 +38,11 @@
 <p><strong>Total attempts across all five sliders: {{ total_attempts }}.</strong></p>
 
 <p>Participants receive <strong>X EMU</strong> for completing Part 2.</p>
-<p>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</p>
+{% if treatment == 't3' %}
+<p><strong>All participants who complete Part 2 receive the same amount.</strong></p>
+{% else %}
+<p><strong>All participants who complete Part 2 receive the same amount. Earnings in this part do not depend on the version of the slider task to which the participant was assigned.</strong></p>
+{% endif %}
 
 {{ next_button }}
 

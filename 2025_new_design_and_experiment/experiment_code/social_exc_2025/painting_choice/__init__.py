@@ -245,8 +245,16 @@ class PaintingChoice(Page):
 class Transition(Page):
     @staticmethod
     def vars_for_template(player):
-        # Group is already set in PaintingChoice.before_next_page
-        return dict(painting_group=player.participant.vars.get('painting_group', ''))
+        # Group is already set in PaintingChoice.before_next_page.  T1 and
+        # T2 (no-identity treatments) do not reveal the painting group to
+        # the participant; the template branches on `show_group`.
+        pv = player.participant.vars
+        treatment = pv.get('treatment', '')
+        return dict(
+            painting_group=pv.get('painting_group', ''),
+            treatment=treatment,
+            show_group=treatment not in ('t1', 't2'),
+        )
 
 class Explanation(Page):
     form_model = 'player'

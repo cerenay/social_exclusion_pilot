@@ -34,20 +34,17 @@
 </div>
 
 <div style="margin-bottom: 20px;">
-    <label>{{ form.background.label }}</label><br>
-    {{ form.background }}
-    <div id="background_specify_box" style="display:none; margin-top:6px;">
-        <input type="text" name="background_specify" id="background_specify"
-               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
-    </div>
-</div>
-
-<div style="margin-bottom: 20px;">
     <label>{{ form.donation.label }}</label><br>
     {{ form.donation }}
-    <div id="donation_specify_box" style="display:none; margin-top:6px;">
-        <input type="text" name="donation_specify" id="donation_specify"
-               placeholder="Please specify..." style="width:350px; padding:4px 8px;">
+    <div id="donation_details_box" style="display:none; margin-top:10px;">
+        <div style="margin-bottom: 8px;">
+            <label>{{ form.donation_amount.label }}</label><br>
+            {{ form.donation_amount }}
+        </div>
+        <div>
+            <label>{{ form.donation_hours.label }}</label><br>
+            {{ form.donation_hours }}
+        </div>
     </div>
 </div>
 
@@ -56,19 +53,22 @@
 </div>
 
 <script>
-const specifyTriggers = {
-    'background': { box: 'background_specify_box', field: 'background_specify', triggerValue: 'Other' },
-    'donation':  { box: 'donation_specify_box',  field: 'donation_specify',  triggerValue: 'Yes' },
-};
+// Show the donation amount / hours inputs only when the participant answers
+// "Yes" to the donation question; otherwise keep them hidden and blank so
+// oTree's blank=True fields pass validation.
 document.addEventListener('DOMContentLoaded', function() {
-    Object.keys(specifyTriggers).forEach(function(fieldName) {
-        const cfg = specifyTriggers[fieldName];
-        document.querySelectorAll('input[name="' + fieldName + '"]').forEach(function(radio) {
-            radio.addEventListener('change', function() {
-                const show = this.value === cfg.triggerValue;
-                document.getElementById(cfg.box).style.display = show ? 'block' : 'none';
-                if (!show) document.getElementById(cfg.field).value = '';
-            });
+    const box = document.getElementById('donation_details_box');
+    document.querySelectorAll('input[name="donation"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            if (this.value === 'Yes') {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+                const amt = document.querySelector('input[name="donation_amount"]');
+                const hrs = document.querySelector('input[name="donation_hours"]');
+                if (amt) amt.value = '';
+                if (hrs) hrs.value = '';
+            }
         });
     });
 });

@@ -9,12 +9,14 @@
 <div class="content-card">
 <p>Please respond to the following questions. Your responses will be used for the purposes of this study only and will not be reported in any individually identifiable form.</p>
 
+{% if show_group_recall %}
 <div style="margin-bottom: 20px;">
     <label>{{ form.question_1.label }}</label><br>
     {{ form.question_1 }}
 </div>
 
 <div style="margin-top: 40px;"></div>
+{% endif %}
 
 <p>Prior to this study, how familiar were you with the paintings of the following artists?</p>
 

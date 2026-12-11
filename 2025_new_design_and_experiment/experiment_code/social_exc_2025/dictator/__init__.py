@@ -82,8 +82,17 @@ class Group(BaseGroup):
             allocator = next(p for p in players if p.id_in_group == self.allocator_id)
             recipient = next(p for p in players if p.id_in_group != self.allocator_id)
 
-        # Randomly pick which round (1, 2, or 3) determines payoffs.
-        self.selected_round = random.randint(1, C.ROUNDS)
+        # Randomly pick which round determines payoffs. Rounds 2 and 3
+        # are treatment-conditional, so only the rounds the allocator
+        # actually played are eligible for selection.  (Nov 2026 coauthor
+        # review: Round 2 absent in T1/T2, Round 3 absent in T3.)
+        allocator_treatment = allocator.participant.vars.get('treatment', '')
+        eligible_rounds = [1]
+        if allocator_treatment in ('t3', 't4', 't5'):
+            eligible_rounds.append(2)
+        if allocator_treatment in ('t1', 't2', 't4', 't5'):
+            eligible_rounds.append(3)
+        self.selected_round = random.choice(eligible_rounds)
 
         # Rounds 2 and 3 have two scenarios each; round 1 has a single decision.
         if self.selected_round == 1:
@@ -223,6 +232,24 @@ def _get_pair_targets(subsession):
 
 
 def group_by_arrival_time_method(subsession, waiting_players):
+    """Opportunistic within-treatment pairing, mixed-group only.
+
+    (Nov 2026 coauthor review: all pairs must be one Klee + one
+    Kandinsky — the identity-asymmetric KD pair is the only design we
+    collect. Same-group pairs are never formed.)
+
+    Rules:
+      1. Both pair members must share the same treatment.
+      2. Both pair members must come from different painting groups
+         (one Klee + one Kandinsky — a KD pair).
+      3. Pair opportunistically whenever a valid KD cross-group pair can
+         be formed, until the per-treatment target
+         (session.config['pairs_per_treatment']['KD']) is met for that
+         treatment. Once the target is reached, any additional waiters go
+         solo after the SOLO_TIMEOUT_SECONDS fallback.
+      4. If a waiter sits for more than SOLO_TIMEOUT_SECONDS without a
+         compatible cross-group partner, they go solo.
+    """
     now = time.time()
     for p in waiting_players:
         if not p.participant.vars.get('dictator_wait_start'):
@@ -231,7 +258,7 @@ def group_by_arrival_time_method(subsession, waiting_players):
     targets = _get_pair_targets(subsession)
     counts = _count_formed_pairs_by_cell(subsession)
 
-    # Rules 1-3: opportunistic target-aware matching within treatment.
+    # Find a same-treatment, cross-group pair whose KD target is unmet.
     best, best_score = None, None
     for i, p1 in enumerate(waiting_players):
         t1 = p1.participant.vars.get('treatment', '')
@@ -242,10 +269,11 @@ def group_by_arrival_time_method(subsession, waiting_players):
             if t2 != t1:
                 continue
             pt = _pair_type_of(p1, p2)
-            if pt is None:
+            # Mixed-group only: skip same-group (KK, DD) candidates.
+            if pt != 'KD':
                 continue
-            current = counts.get((t1, pt), 0)
-            target  = int(targets.get(pt, 0))
+            current = counts.get((t1, 'KD'), 0)
+            target  = int(targets.get('KD', 0))
             if current >= target:
                 continue
             score = current
@@ -257,7 +285,7 @@ def group_by_arrival_time_method(subsession, waiting_players):
             p.participant.vars.pop('dictator_wait_start', None)
         return list(best)
 
-    # Rule 4: timeout fallback.
+    # Timeout fallback: lone waiter goes solo (no same-group pairing).
     if waiting_players:
         longest = max(
             waiting_players,
@@ -265,15 +293,6 @@ def group_by_arrival_time_method(subsession, waiting_players):
         )
         waited = now - longest.participant.vars.get('dictator_wait_start', now)
         if waited >= SOLO_TIMEOUT_SECONDS:
-            trt = longest.participant.vars.get('treatment', '')
-            others = [q for q in waiting_players
-                      if q is not longest
-                      and q.participant.vars.get('treatment', '') == trt]
-            if others:
-                partner = others[0]
-                for p in (longest, partner):
-                    p.participant.vars.pop('dictator_wait_start', None)
-                return [longest, partner]
             longest.participant.vars.pop('dictator_wait_start', None)
             return [longest]
 
@@ -304,6 +323,15 @@ class Introduction(Page):
     @staticmethod
     def is_displayed(player):
         return player.round_number == 1
+
+    @staticmethod
+    def vars_for_template(player):
+        # Treatment is read so the template can suppress the
+        # "independent participant does not take part in this part" line
+        # for T1/T3/T4 (treatments without a spectator).
+        return dict(
+            treatment=player.participant.vars.get('treatment', ''),
+        )
 
 
 class Offer(Page):
@@ -349,9 +377,18 @@ class offer_1(Page):
 
 
 class offer_2(Page):
+    """Round 2: in-group vs. out-group scenarios.
+
+    Only shown in treatments with identity (T3, T4, T5). T1 and T2 skip
+    this page because they have no painting-group reveal.
+    """
     form_model = 'player'
     form_fields = ['choice_round_2_1a', 'choice_round_2_1b',
                    'choice_round_2_2a', 'choice_round_2_2b']
+
+    @staticmethod
+    def is_displayed(player):
+        return player.participant.vars.get('treatment', '') in ('t3', 't4', 't5')
 
     @staticmethod
     def vars_for_template(player):
@@ -379,9 +416,18 @@ class offer_2(Page):
 
 
 class offer_3(Page):
+    """Round 3: easy-task vs. hard-task recipient scenarios.
+
+    Only shown in treatments with exclusion (T1, T2, T4, T5). T3 skips
+    this page because it has no easy/hard distinction.
+    """
     form_model = 'player'
     form_fields = ['choice_round_3_1a', 'choice_round_3_1b',
                    'choice_round_3_2a', 'choice_round_3_2b']
+
+    @staticmethod
+    def is_displayed(player):
+        return player.participant.vars.get('treatment', '') in ('t1', 't2', 't4', 't5')
 
     @staticmethod
     def vars_for_template(player):
@@ -595,13 +641,20 @@ class totPayoffs(Page):
         if selected_round in SCENARIO_TEXT:
             scenario_desc = SCENARIO_TEXT[selected_round].get(selected_scenario)
 
+        # Part 1 line hides the group reveal for no-identity treatments
+        # (T1 and T2) so the summary mirrors what the participant saw.
+        if treatment in ('t1', 't2'):
+            part1_lines = ['You completed the painting-preference task.']
+        else:
+            part1_lines = [
+                f'You were assigned to the <strong>{painting_group or "—"}</strong> group.',
+            ]
+
         summary_rows = [
             dict(
                 part    = 'Part 1',
                 heading = 'Painting choice',
-                lines   = [
-                    f'You were assigned to the <strong>{painting_group or "—"}</strong> group.',
-                ],
+                lines   = part1_lines,
             ),
             dict(
                 part    = 'Part 2',

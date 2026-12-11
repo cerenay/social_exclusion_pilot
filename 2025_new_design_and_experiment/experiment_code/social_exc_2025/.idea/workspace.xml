@@ -2,27 +2,32 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="e0dac519-d6cf-4568-80b4-ba7b0172c30d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/social_exc_2025_spectator.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../generate_preview.py" beforeDir="false" afterPath="$PROJECT_DIR$/../generate_preview.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../screenshots/experiment_preview.html" beforeDir="false" afterPath="$PROJECT_DIR$/../screenshots/experiment_preview.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_templates/global/Page.html" beforeDir="false" afterPath="$PROJECT_DIR$/_templates/global/Page.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/counting_matrix/Instructions.html" beforeDir="false" afterPath="$PROJECT_DIR$/counting_matrix/Instructions.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/counting_matrix/MatrixTask.html" beforeDir="false" afterPath="$PROJECT_DIR$/counting_matrix/MatrixTask.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/counting_matrix/Results.html" beforeDir="false" afterPath="$PROJECT_DIR$/counting_matrix/Results.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/counting_matrix/SliderExample.html" beforeDir="false" afterPath="$PROJECT_DIR$/counting_matrix/SliderExample.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/counting_matrix/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/counting_matrix/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dictator/Results.html" beforeDir="false" afterPath="$PROJECT_DIR$/dictator/Results.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dictator/Introduction.html" beforeDir="false" afterPath="$PROJECT_DIR$/dictator/Introduction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dictator/Offer.html" beforeDir="false" afterPath="$PROJECT_DIR$/dictator/Offer.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dictator/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/dictator/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dictator/totPayoffs.html" beforeDir="false" afterPath="$PROJECT_DIR$/dictator/totPayoffs.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/painting_choice/Intro.html" beforeDir="false" afterPath="$PROJECT_DIR$/painting_choice/Intro.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/painting_choice/Transition.html" beforeDir="false" afterPath="$PROJECT_DIR$/painting_choice/Transition.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/painting_choice/Welcome.html" beforeDir="false" afterPath="$PROJECT_DIR$/painting_choice/Welcome.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/painting_choice/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/painting_choice/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postExp_survey/Demo.html" beforeDir="false" afterPath="$PROJECT_DIR$/postExp_survey/Demo.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postExp_survey/Postexp_surv1.html" beforeDir="false" afterPath="$PROJECT_DIR$/postExp_survey/Postexp_surv1.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postExp_survey/Postexp_surv2b.html" beforeDir="false" afterPath="$PROJECT_DIR$/postExp_survey/Postexp_surv2b.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postExp_survey/Postexp_surv3.html" beforeDir="false" afterPath="$PROJECT_DIR$/postExp_survey/Postexp_surv3.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/postExp_survey/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/postExp_survey/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/spectator_decisions.csv" beforeDir="false" afterPath="$PROJECT_DIR$/spectator_decisions.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/export_spectator_decisions.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/export_spectator_decisions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/Introduction.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/Introduction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/SpectatorDecision.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/SpectatorDecision.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025_spectator/spectator_task/__init__.py" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -40,8 +45,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/postExp_survey/__init__.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="2445">
-              <caret line="163" column="54" selection-start-line="163" selection-start-column="54" selection-end-line="163" selection-end-column="54" />
+            <state relative-caret-position="3720">
+              <caret line="248" column="36" selection-start-line="248" selection-start-column="36" selection-end-line="248" selection-end-column="36" />
               <folding>
                 <element signature="e#0#23#0" expanded="true" />
               </folding>
@@ -61,8 +66,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/settings.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="465">
-              <caret line="116" column="24" selection-start-line="116" selection-start-column="24" selection-end-line="116" selection-end-column="24" />
+            <state relative-caret-position="-632">
+              <caret line="98" column="24" lean-forward="true" selection-start-line="98" selection-start-column="24" selection-end-line="98" selection-end-column="24" />
             </state>
           </provider>
         </entry>
@@ -75,27 +80,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/postExp_survey/Postexp_surv3.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="165">
-              <caret line="11" column="20" selection-start-line="11" selection-start-column="20" selection-end-line="11" selection-end-column="20" />
-              <folding>
-                <element signature="n#style#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#input#0;n#div#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#1;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#input#0;n#div#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#input#0;n#div#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#4;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#input#0;n#div#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#div#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-                <element signature="n#style#0;n#input#0;n#div#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-              </folding>
+            <state relative-caret-position="420">
+              <caret line="28" column="20" selection-start-line="28" selection-start-column="20" selection-end-line="28" selection-end-column="20" />
             </state>
           </provider>
         </entry>
@@ -210,12 +196,12 @@
       <option name="presentableId" value="Default" />
       <updated>1775492775460</updated>
       <workItem from="1775492779121" duration="11589000" />
-      <workItem from="1794280280684" duration="2726000" />
+      <workItem from="1794280280684" duration="4952000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="15060000" />
+    <option name="totallyTimeSpent" value="17286000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="100" y="82" width="1333" height="781" extended-state="0" />
@@ -355,8 +341,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/postExp_survey/__init__.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="2445">
-          <caret line="163" column="54" selection-start-line="163" selection-start-column="54" selection-end-line="163" selection-end-column="54" />
+        <state relative-caret-position="3720">
+          <caret line="248" column="36" selection-start-line="248" selection-start-column="36" selection-end-line="248" selection-end-column="36" />
           <folding>
             <element signature="e#0#23#0" expanded="true" />
           </folding>
@@ -375,34 +361,15 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/postExp_survey/Postexp_surv3.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="165">
-          <caret line="11" column="20" selection-start-line="11" selection-start-column="20" selection-end-line="11" selection-end-column="20" />
-          <folding>
-            <element signature="n#style#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#input#0;n#div#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#1;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#input#0;n#div#0;n#div#2;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#input#0;n#div#0;n#div#3;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#4;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#input#0;n#div#0;n#div#5;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#input#0;n#div#0;n#div#6;n#div#0;n#!!top" expanded="true" />
-          </folding>
+        <state relative-caret-position="420">
+          <caret line="28" column="20" selection-start-line="28" selection-start-column="20" selection-end-line="28" selection-end-column="20" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/settings.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="465">
-          <caret line="116" column="24" selection-start-line="116" selection-start-column="24" selection-end-line="116" selection-end-column="24" />
+        <state relative-caret-position="-632">
+          <caret line="98" column="24" lean-forward="true" selection-start-line="98" selection-start-column="24" selection-end-line="98" selection-end-column="24" />
         </state>
       </provider>
     </entry>

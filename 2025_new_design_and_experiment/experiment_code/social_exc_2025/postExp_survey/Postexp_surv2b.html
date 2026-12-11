@@ -40,6 +40,22 @@
 {{ formfield_errors 'question_11_frustrated' }}
 {{ formfield_errors 'question_11_discouraged' }}
 
+{% if show_belief %}
+<div style="margin-top: 40px;"></div>
+
+<p>We would also like to ask you about <strong>other participants</strong> who completed the slider task.</p>
+
+<div style="margin-bottom: 20px; padding: 14px 16px; border-radius: 6px; background: rgba(99, 102, 241, 0.05);">
+    <label>{{ form.belief_trials_easy.label|safe }}</label><br>
+    {{ form.belief_trials_easy }}
+</div>
+
+<div style="margin-bottom: 20px; padding: 14px 16px; border-radius: 6px; background: transparent;">
+    <label>{{ form.belief_trials_hard.label|safe }}</label><br>
+    {{ form.belief_trials_hard }}
+</div>
+{% endif %}
+
 <div style="margin-top: 40px;"></div>
 
 {{ next_button }}

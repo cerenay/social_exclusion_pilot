@@ -6,11 +6,11 @@
 <div class="content-card">
 
 <p>Part 3 of the study now begins. You will be randomly and anonymously paired with <strong>another participant</strong>.</p>
+{% if treatment == 't2' or treatment == 't5' %}
 <p>The independent participant who assigned the tasks in Part 2 does not take part in this part of the study.</p>
+{% endif %}
 
-<p>You will be asked to make decisions across three rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
-
-<p>Each round presents a different decision situation, referred to throughout as a <em>scenario</em>. Both participants will record their decisions for every scenario; one participant will be randomly designated as the <em>allocator</em> at the end of Part 3, and that participant's decision in one randomly selected round (and, where applicable, scenario) will determine the payoffs for both.</p>
+<p>You will be asked to make decisions across several rounds. In each round you will be given a fixed amount of EMU and asked to allocate it between yourself and the other participant.</p>
 
 {{ next_button }}
 

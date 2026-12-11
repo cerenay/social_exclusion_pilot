@@ -23,12 +23,19 @@ USAGE
 OUTPUT SCHEMA
 -------------
 spectator_code              oTree participant.code of the spectator
-spectator_group             'Klee' or 'Kandinsky' (from painting_choice)
+spectator_group             'Klee' or 'Kandinsky' (from painting_choice,
+                             identity condition only — blank for
+                             no_identity spectators since they skip the
+                             painting-choice task)
 spectator_strictness        3, 4, or 5 (count of in-group painting picks;
-                             higher = stronger identification)
-spectator_treatment         one of t2 / t5_kk / t5_kd / t5_dd
+                             higher = stronger identification; blank for
+                             no_identity spectators)
+spectator_treatment         one of 'identity' / 'no_identity'
+                             (Nov 2026 redesign: stakeholder pairs are
+                             always mixed KD, so the former t5_kk /
+                             t5_dd sub-conditions are retired.)
 participant_A_group         group label shown next to Participant A
-                             ('Klee', 'Kandinsky', or '' for t2)
+                             ('Klee', 'Kandinsky', or '' for no_identity)
 participant_B_group         group label shown next to Participant B
 decision_recipient          'A' or 'B' (which participant got the EASY task)
 easy_assigned_to_group      'Klee', 'Kandinsky', or '' (derived)

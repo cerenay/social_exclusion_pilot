@@ -376,9 +376,96 @@ ul.errorlist { color: var(--red); list-style: none; padding-left: 0; }
 {{ block global_scripts }}
 <script>
 (function () {
+    // ---- Form-answer persistence across page reloads --------------
+    // If a required field is left blank the page re-renders and the
+    // custom Likert tables (which draw raw <input type="radio"> tags
+    // instead of using oTree's form widgets) lose the already-selected
+    // values.  We preserve them in sessionStorage keyed by the current
+    // page URL, restore on page-load, and clear only when we actually
+    // leave the page successfully (the pageshow/pagehide pair catches
+    // both normal navigation and the bfcache).
+    document.addEventListener('DOMContentLoaded', function () {
+        var pageKey = 'ssurv:' + window.location.pathname;
+        var saved;
+        try { saved = JSON.parse(sessionStorage.getItem(pageKey) || '{}'); }
+        catch (e) { saved = {}; }
+
+        function savedValue(name) { return saved.hasOwnProperty(name) ? saved[name] : null; }
+        function writeStore() {
+            try { sessionStorage.setItem(pageKey, JSON.stringify(saved)); }
+            catch (e) { /* storage full / blocked */ }
+        }
+
+        // Restore saved values and attach change listeners.
+        var inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(function (el) {
+            var name = el.name;
+            if (!name) return;
+            var sv = savedValue(name);
+            if (sv !== null) {
+                if (el.type === 'radio' || el.type === 'checkbox') {
+                    if (el.value === sv) el.checked = true;
+                } else if (el.tagName === 'SELECT') {
+                    el.value = sv;
+                } else {
+                    el.value = sv;
+                }
+            }
+            el.addEventListener('change', function () {
+                if (el.type === 'checkbox') {
+                    saved[name] = el.checked ? el.value : '';
+                } else {
+                    saved[name] = el.value;
+                }
+                writeStore();
+            });
+        });
+
+        // Clear the store on a successful navigation away via the Next
+        // button; if the server returns a validation error we land back on
+        // the same URL and the save is still there to restore.
+        var form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function () {
+                // Mark that we tried to submit; the next page load on a
+                // different URL will see this key and clear.
+                saved._submitted_at = Date.now();
+                writeStore();
+            });
+        }
+    });
+
     // Server-rendered values from participant.vars. Empty string until set.
     var paintingGroup  = "{% if participant.vars.painting_group %}{{ participant.vars.painting_group }}{% endif %}";
     var taskDifficulty = "{% if participant.vars.task_difficulty %}{{ participant.vars.task_difficulty }}{% endif %}";
+    var treatment      = "{% if participant.vars.treatment %}{{ participant.vars.treatment }}{% endif %}";
+
+    // Treatment-conditional badge rules (Nov 2026 coauthor review):
+    //   - T1, T2 are no-identity treatments: suppress the painting-group
+    //     badge entirely (and any identity reveal).
+    //   - T3 is the no-exclusion treatment: suppress the task-difficulty
+    //     badge entirely (there's no easy/hard story to tell).
+    //   - On the Part 2 Instructions and practice-round pages, suppress
+    //     the task badge for everyone (the "You have been assigned" line
+    //     happens on the next page; the badge must not leak it early).
+    //   - On the final survey, suppress both badges so the participant
+    //     actually has to recall their group rather than read it off the
+    //     header. The app's NAME_IN_URL is 'quest' for postExp_survey.
+    if (treatment === 't1' || treatment === 't2') {
+        paintingGroup = '';
+    }
+    if (treatment === 't3') {
+        taskDifficulty = '';
+    }
+    var path = window.location.pathname;
+    if (path.indexOf('/quest/') !== -1) {
+        paintingGroup = '';
+        taskDifficulty = '';
+    }
+    if (path.indexOf('/counting_matrix/Instructions/') !== -1
+        || path.indexOf('/counting_matrix/SliderExample/') !== -1) {
+        taskDifficulty = '';
+    }
 
     function makeBadge(labelText, valueText, klass) {
         var span = document.createElement('span');

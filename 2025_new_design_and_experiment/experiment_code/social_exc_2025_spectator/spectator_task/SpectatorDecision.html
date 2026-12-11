@@ -7,7 +7,7 @@
 {% block content %}
 <div class="content-card">
 
-{% if is_t2 %}
+{% if is_no_identity %}
     <p>Below are two participants. You have <strong>no information</strong> about them beyond that they are both taking part in the study.</p>
 
     <div class="section-block">
@@ -20,20 +20,7 @@
         <p>No further information available.</p>
     </div>
 
-{% elif is_t5_kk %}
-    <p>Below are two participants. Both participants are in the <span class="tag-klee">Klee</span> painting group.</p>
-
-    <div class="section-block">
-        <div class="section-title">Participant A</div>
-        <p>Painting group: <span class="tag-klee">Klee</span></p>
-    </div>
-
-    <div class="section-block">
-        <div class="section-title">Participant B</div>
-        <p>Painting group: <span class="tag-klee">Klee</span></p>
-    </div>
-
-{% elif is_t5_kd %}
+{% elif is_identity %}
     <p>Below are two participants. The two participants are in <strong>different</strong> painting groups.</p>
 
     <div class="section-block">
@@ -48,19 +35,6 @@
         <p>Painting group:
             <span class="{% if participant_B_group == 'Klee' %}tag-klee{% else %}tag-kandinsky{% endif %}">{{ participant_B_group }}</span>
         </p>
-    </div>
-
-{% elif is_t5_dd %}
-    <p>Below are two participants. Both participants are in the <span class="tag-kandinsky">Kandinsky</span> painting group.</p>
-
-    <div class="section-block">
-        <div class="section-title">Participant A</div>
-        <p>Painting group: <span class="tag-kandinsky">Kandinsky</span></p>
-    </div>
-
-    <div class="section-block">
-        <div class="section-title">Participant B</div>
-        <p>Painting group: <span class="tag-kandinsky">Kandinsky</span></p>
     </div>
 {% endif %}
 

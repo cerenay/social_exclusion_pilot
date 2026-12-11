@@ -2,13 +2,6 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4b1f57f1-a8a7-4d3a-a9cd-5508e90aaeb5" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/social_exc_2025_spectator.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../generate_preview.py" beforeDir="false" afterPath="$PROJECT_DIR$/../generate_preview.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/_templates/global/Page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/_templates/global/Page.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/Instructions.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/Instructions.html" afterDir="false" />
@@ -16,13 +9,25 @@
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/Results.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/Results.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/SliderExample.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/SliderExample.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/counting_matrix/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../social_exc_2025/dictator/Results.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/dictator/Results.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/dictator/Introduction.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/dictator/Introduction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/dictator/Offer.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/dictator/Offer.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/dictator/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/dictator/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../social_exc_2025/dictator/totPayoffs.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/dictator/totPayoffs.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Intro.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Intro.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Transition.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Transition.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Welcome.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/painting_choice/Welcome.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/painting_choice/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/painting_choice/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Demo.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Demo.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv1.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv1.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv2b.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv2b.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv3.html" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/Postexp_surv3.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/postExp_survey/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../social_exc_2025/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../social_exc_2025/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../social_exc_2025/spectator_decisions.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../social_exc_2025/spectator_decisions.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/export_spectator_decisions.py" beforeDir="false" afterPath="$PROJECT_DIR$/export_spectator_decisions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/spectator_task/Introduction.html" beforeDir="false" afterPath="$PROJECT_DIR$/spectator_task/Introduction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/spectator_task/SpectatorDecision.html" beforeDir="false" afterPath="$PROJECT_DIR$/spectator_task/SpectatorDecision.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/spectator_task/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/spectator_task/__init__.py" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
